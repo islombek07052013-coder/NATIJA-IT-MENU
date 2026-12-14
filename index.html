@@ -40,7 +40,6 @@
     .hero-banner {
       background: linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
     }
-    /* Tegsa ko'tariladigan va bosiladigan premium tugma/karta effekti */
     .lift-card {
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
@@ -92,7 +91,11 @@
 </head>
 <body class="min-h-screen pb-24">
 
-  <div class="app-shell max-w-md mx-auto min-h-screen shadow-2xl relative flex flex-col justify-between border-x border-purple-100/80">
+  <!-- AGAR SUPER ADMINDAN TO'LIQ MAXSUS HTML MENYU YOZILGAN BO'LSA SHU YERGA CHIQADI -->
+  <div id="customFullPageContainer" class="hidden min-h-screen"></div>
+
+  <!-- STANDART PREMIUM MENYU -->
+  <div id="standardMenuApp" class="app-shell max-w-md mx-auto min-h-screen shadow-2xl relative flex flex-col justify-between border-x border-purple-100/80">
     <div>
       <!-- YUQORI HEADER -->
       <header class="hero-banner text-white px-4 pt-4 pb-5 rounded-b-[32px] shadow-xl">
@@ -111,7 +114,6 @@
           </div>
 
           <div class="flex items-center gap-1.5">
-            <!-- QR KOD TUGMASI -->
             <button onclick="openQrModal()"
               class="lift-btn w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur flex items-center justify-center cursor-pointer"
               title="QR-kodni ko‘rsatish">
@@ -120,14 +122,12 @@
               </svg>
             </button>
 
-            <!-- TUNGI REJIM TUGMASI -->
             <button onclick="toggleDarkMode()" id="themeToggleBtn"
               class="lift-btn w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur flex items-center justify-center cursor-pointer"
               title="Tungi / Kunduzgi rejim">
               🌙
             </button>
 
-            <!-- SAVAT TUGMASI -->
             <button onclick="switchTab('cart')"
               class="lift-btn px-3 py-1.5 rounded-xl bg-white text-purple-950 text-xs font-extrabold shadow cursor-pointer">
               Savat (<span id="topCartQty">0</span>)
@@ -251,7 +251,7 @@
         </div>
       </section>
 
-      <!-- 3. SAVAT (TO'LIQ SAHIFA KO'RINISHIDA) -->
+      <!-- 3. SAVAT -->
       <section id="sec-cart" class="hidden px-4 py-4 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold">Savat</h2>
@@ -456,7 +456,7 @@
     const qs = new URLSearchParams(window.location.search);
     let shopSlug = qs.get("shop") || "";
     let tableNum = qs.get("table") || "";
-    let activeCat = "Barchasi";
+    let selectedCat = "Barchasi";
     let menuDishes = [];
     let basket = [];
     let orderKind = "table";
@@ -479,7 +479,6 @@
       return Number(n || 0).toLocaleString("uz-UZ") + " so‘m";
     }
 
-    // TUNGI REJIM
     function initTheme() {
       const saved = localStorage.getItem("natija_menu_dark");
       if (saved === "1") {
@@ -494,7 +493,6 @@
       document.getElementById("themeToggleBtn").textContent = isDark ? "☀️" : "🌙";
     }
 
-    // QR-KOD GENERATORI
     function makeQrSvg(text, size = 180) {
       const modules = 25;
       const grid = Array.from({ length: modules }, () => Array(modules).fill(false));
@@ -576,17 +574,43 @@
 
     function parseMeta(raw) {
       if (!raw) return {};
+      const str = String(raw).trim();
+      if (str.startsWith("<")) {
+        return { fullHtml: str };
+      }
       try {
-        const d = JSON.parse(raw);
+        const d = JSON.parse(str);
         return typeof d === "object" && d !== null ? d : {};
       } catch {
-        return { customCss: String(raw) };
+        return { customCss: str };
       }
+    }
+
+    function renderCustomFullHtml(htmlCode) {
+      const std = document.getElementById("standardMenuApp");
+      const box = document.getElementById("customFullPageContainer");
+      std.classList.add("hidden");
+      box.classList.remove("hidden");
+      box.innerHTML = htmlCode;
+      box.querySelectorAll("script").forEach((oldScript) => {
+        const s = document.createElement("script");
+        s.textContent = oldScript.textContent;
+        oldScript.replaceWith(s);
+      });
     }
 
     function applyShop(shop) {
       if (!shop) return;
       const meta = parseMeta(shop.custom_code);
+
+      if (meta.fullHtml && meta.fullHtml.trim()) {
+        renderCustomFullHtml(meta.fullHtml);
+        return;
+      }
+
+      document.getElementById("customFullPageContainer").classList.add("hidden");
+      document.getElementById("standardMenuApp").classList.remove("hidden");
+
       document.getElementById("restName").textContent = shop.name;
       document.getElementById("brandCircle").textContent = (shop.name || "MENU").slice(0, 6).toUpperCase();
       document.getElementById("restTagline").textContent = meta.description || "Restoran menyusi va onlayn buyurtma";
@@ -808,7 +832,7 @@
       document.getElementById("dishTotalBadge").textContent = list.length + " ta";
 
       if (list.length === 0) {
-        box.innerHTML = `<div class="text-xs opacity-60 py-8 text-center surface-card border rounded-2xl">Bu bo‘limda hozircha taomlar yo‘q.</div>`;
+        box.innerHTML = `<div class="text-xs opacity-60 py-8 text-center surface-card border rounded-2xl">Hozircha taomlar qo‘shilmagan.</div>`;
         return;
       }
 
@@ -820,7 +844,7 @@
             ${imgUrl ? `
               <div class="relative w-full h-44 bg-purple-950/10 overflow-hidden">
                 <img src="${esc(imgUrl)}" alt="${esc(d.name)}" class="w-full h-full object-cover"
-                  onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-xs opacity-60\\'>Rasm havolasi ochilmadi</div>'" />
+                  onerror="this.parentElement.style.display='none'" />
               </div>
             ` : ""}
             <div class="p-3.5 space-y-2">
@@ -959,7 +983,7 @@
       btn.disabled = true;
       btn.textContent = "Yuborilmoqda...";
 
-      const total = cartTotal();
+      const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
       const shopName = document.getElementById("restName").textContent;
 
       const payload = {
@@ -992,10 +1016,6 @@
       renderDishes();
       renderBasketSheet();
       fb.textContent = "Buyurtmangiz yuborildi!";
-    }
-
-    function cartTotal() {
-      return basket.reduce((s, i) => s + i.price * i.qty, 0);
     }
 
     initMenuApp();
