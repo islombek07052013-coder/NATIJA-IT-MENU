@@ -9,65 +9,60 @@
   <style>
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #ede9fe 0%, #f5f3ff 45%, #faf5ff 100%);
+      background: linear-gradient(180deg, #ede9fe 0%, #f5f3ff 35%, #f8fafc 100%);
       color: #111827;
     }
-    .hero-pro {
-      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 48%, #a21caf 100%);
+    .royal-grad {
+      background: linear-gradient(135deg, #5b21b6 0%, #7e22ce 52%, #a21caf 100%);
     }
-    .cta-pink {
-      background: linear-gradient(90deg, #be185d 0%, #db2777 50%, #ec4899 100%);
+    .pink-action {
+      background: linear-gradient(90deg, #be185d 0%, #db2777 55%, #ec4899 100%);
     }
-    .cta-ig {
-      background: linear-gradient(90deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
+    .ig-action {
+      background: linear-gradient(90deg, #7e22ce 0%, #db2777 55%, #f59e0b 100%);
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen pb-20">
+<body class="min-h-screen pb-24">
 
-  <div class="max-w-md mx-auto min-h-screen bg-white shadow-2xl relative flex flex-col justify-between border-x border-purple-100/70">
+  <div class="max-w-md mx-auto min-h-screen bg-white shadow-2xl relative flex flex-col justify-between">
     <div>
       <!-- YUQORI HEADER -->
-      <header class="hero-pro text-white px-4 pt-4 pb-5 rounded-b-[30px] shadow-lg">
+      <header class="royal-grad text-white px-4 pt-4 pb-5 rounded-b-[28px] shadow-lg">
         <div class="flex items-center justify-between gap-2 mb-4">
-          <button onclick="switchTab('home')"
-            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur flex items-center justify-center transition cursor-pointer"
+          <button onclick="goTab('home')"
+            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer"
             title="Asosiy">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
           </button>
 
-          <div class="flex items-center bg-white/15 backdrop-blur rounded-xl p-1 text-xs font-semibold">
+          <div class="flex items-center bg-white/15 rounded-xl p-1 text-xs font-bold">
             <span class="px-2.5 py-1 rounded-lg bg-white/20">★ 5.0</span>
-            <span id="tableBadge" class="px-2.5 py-1">Stol: —</span>
+            <span id="tablePill" class="px-2.5 py-1">Stol: —</span>
           </div>
 
-          <button onclick="openCartModal()"
+          <button onclick="goTab('cart')"
             class="px-3 py-1.5 rounded-xl bg-white text-purple-900 hover:bg-purple-50 text-xs font-extrabold shadow transition cursor-pointer">
-            Savat (<span id="topCartQty">0</span>)
+            Savat (<span id="topCartCount">0</span>)
           </button>
         </div>
 
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-14 h-14 rounded-full bg-white text-purple-900 border-2 border-purple-200 flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-md">
-              <span id="brandCircle">MENU</span>
+              <span id="shopEmblem">MENU</span>
             </div>
             <div class="min-w-0">
-              <h1 id="restName" class="text-lg font-extrabold tracking-tight leading-snug truncate">Yuklanmoqda...</h1>
-              <p id="restTagline" class="text-xs text-purple-100 truncate mt-0.5">Restoran menyusi va onlayn buyurtma</p>
+              <h1 id="shopTitle" class="text-lg font-extrabold leading-snug truncate">Yuklanmoqda...</h1>
+              <p id="shopSub" class="text-xs text-purple-100 truncate mt-0.5">Restoran menyusi va tezkor buyurtma</p>
             </div>
           </div>
 
-          <button onclick="copyLink()"
+          <button onclick="shareUrl()"
             class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition cursor-pointer"
             title="Havolani nusxalash">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -76,25 +71,25 @@
           </button>
         </div>
 
-        <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-purple-100 flex flex-col gap-0.5">
-          <div id="restHours">Ish vaqti: 09:00 — 23:00</div>
-          <div id="restWifi" class="text-purple-200/90"></div>
+        <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-purple-100 space-y-0.5">
+          <div id="shopTime">Ish vaqti: 09:00 — 23:00</div>
+          <div id="shopWifiLine" class="text-purple-200/90"></div>
         </div>
       </header>
 
       <!-- RESTORAN VA STOL TANLASH -->
       <div class="px-4 pt-3">
-        <div class="bg-purple-50/90 border border-purple-100 rounded-2xl p-3 grid grid-cols-2 gap-2.5 shadow-xs">
+        <div class="bg-purple-50/90 border border-purple-100 rounded-2xl p-3 grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[10px] font-extrabold uppercase tracking-wider text-purple-800 mb-1">Restoran</label>
-            <select id="restSelect" onchange="handleShopChange()"
+            <select id="shopDropdown" onchange="onShopSwitch()"
               class="w-full px-2.5 py-2 rounded-xl bg-white border border-purple-200 text-xs font-semibold text-gray-800 focus:outline-none focus:border-purple-600">
               <option value="">Yuklanmoqda...</option>
             </select>
           </div>
           <div>
             <label class="block text-[10px] font-extrabold uppercase tracking-wider text-purple-800 mb-1">Stol raqami</label>
-            <select id="tblSelect" onchange="handleTableChange()"
+            <select id="tableDropdown" onchange="onTableSwitch()"
               class="w-full px-2.5 py-2 rounded-xl bg-white border border-purple-200 text-xs font-semibold text-gray-800 focus:outline-none focus:border-purple-600">
               <option value="">Yetkazish / Stol tanlanmagan</option>
             </select>
@@ -103,38 +98,38 @@
       </div>
 
       <!-- 1. ASOSIY SAHIFA -->
-      <section id="sec-home" class="px-4 py-4 space-y-2.5">
-        <button onclick="switchTab('menu')"
-          class="w-full py-3.5 px-4 rounded-2xl cta-pink text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:opacity-95 active:scale-[0.99] transition cursor-pointer">
+      <section id="panel-home" class="px-4 py-4 space-y-2.5">
+        <button onclick="goTab('menu')"
+          class="w-full py-3.5 px-4 rounded-2xl pink-action text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:opacity-95 active:scale-[0.99] transition cursor-pointer">
           <span>Menyu | Buyurtma</span>
         </button>
 
-        <a id="telAction" href="tel:+998785555500"
+        <a id="callBtn" href="tel:+998785555500"
           class="w-full py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition">
-          <span id="telText">+998-78-555-55-00</span>
+          <span id="callBtnText">+998-78-555-55-00</span>
         </a>
 
-        <button onclick="switchTab('location')"
+        <button onclick="goTab('location')"
           class="w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition cursor-pointer">
-          <span id="locBtnText">Manzil va ish vaqti</span>
+          <span id="locBtnLabel">Manzil va ish vaqti</span>
         </button>
 
         <div class="pt-2">
           <h2 class="text-center text-sm font-extrabold text-gray-800 mb-2.5">Bizning ijtimoiy tarmoqlar</h2>
           <div class="space-y-2">
-            <a id="socIg" href="https://instagram.com" target="_blank" rel="noopener"
-              class="w-full py-2.5 px-4 rounded-2xl cta-ig text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition">
+            <a id="linkIg" href="https://instagram.com" target="_blank" rel="noopener"
+              class="w-full py-2.5 px-4 rounded-2xl ig-action text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition">
               <span>Instagram</span>
             </a>
-            <a id="socTg" href="https://t.me" target="_blank" rel="noopener"
+            <a id="linkTg" href="https://t.me" target="_blank" rel="noopener"
               class="w-full py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
               <span>Telegram</span>
             </a>
-            <a id="socFb" href="https://facebook.com" target="_blank" rel="noopener"
+            <a id="linkFb" href="https://facebook.com" target="_blank" rel="noopener"
               class="w-full py-2.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
               <span>Facebook</span>
             </a>
-            <a id="socYt" href="https://youtube.com" target="_blank" rel="noopener"
+            <a id="linkYt" href="https://youtube.com" target="_blank" rel="noopener"
               class="w-full py-2.5 px-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
               <span>YouTube</span>
             </a>
@@ -142,47 +137,130 @@
         </div>
       </section>
 
-      <!-- 2. MENYU -->
-      <section id="sec-menu" class="hidden px-4 py-4 space-y-3.5">
+      <!-- 2. KATEGORIYALAR VA TAOMLAR -->
+      <section id="panel-menu" class="hidden px-4 py-4 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold text-gray-900">Kategoriyalar</h2>
-          <button onclick="pickCategory('Barchasi')"
+          <button onclick="selectCat('Barchasi')"
             class="px-3.5 py-1 rounded-full border border-purple-700 text-purple-800 text-xs font-bold hover:bg-purple-50 transition cursor-pointer">
             Barcha taomlar
           </button>
         </div>
 
-        <div id="catPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <!-- Gorizontal tablar -->
+        <div id="catTabRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-        <div id="catRows" class="divide-y divide-gray-100 border border-purple-100/80 rounded-2xl overflow-hidden bg-white shadow-xs"></div>
+        <!-- Sanchqi-tarelka-pichoq ikonali ro'yxat -->
+        <div id="catMenuList" class="divide-y divide-gray-100 border border-gray-100 rounded-2xl overflow-hidden bg-white shadow-xs"></div>
 
+        <!-- Taomlar -->
         <div class="pt-1">
-          <div class="flex items-center justify-between mb-2.5">
-            <h3 id="activeCatTitle" class="text-base font-extrabold text-gray-900">Barcha taomlar</h3>
-            <span id="dishTotalBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700">0 ta</span>
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="catHeading" class="text-base font-extrabold text-gray-900">Barcha taomlar</h3>
+            <span id="catDishCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700">0 ta</span>
           </div>
-          <div id="dishCards" class="space-y-2.5">
+          <div id="menuDishesList" class="space-y-4">
             <div class="text-sm text-gray-400 py-8 text-center">Taomlar yuklanmoqda...</div>
           </div>
         </div>
       </section>
 
-      <!-- 3. MANZIL -->
-      <section id="sec-location" class="hidden px-4 py-4 space-y-3">
+      <!-- 3. SAVAT (TO'LIQ SAHIFA KO'RINISHIDA) -->
+      <section id="panel-cart" class="hidden px-4 py-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-gray-900">Savat</h2>
+          <button onclick="goTab('menu')"
+            class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold hover:bg-purple-100 cursor-pointer">
+            + Taom qo‘shish
+          </button>
+        </div>
+
+        <!-- Tanlangan taomlar -->
+        <div id="cartPageItems" class="space-y-2.5"></div>
+
+        <!-- Jami summa -->
+        <div class="bg-purple-50/90 border border-purple-100 rounded-2xl p-3.5 flex items-center justify-between">
+          <span class="text-xs font-bold text-purple-900">Jami summa:</span>
+          <span id="cartPageTotal" class="text-base font-extrabold text-purple-900">0 so‘m</span>
+        </div>
+
+        <!-- Buyurtma turi -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-3.5 space-y-3 shadow-xs">
+          <div class="text-xs font-extrabold text-gray-900">Buyurtma turi</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="optTable" onclick="setMode('table')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white shadow-xs cursor-pointer">
+              Stolga buyurtma
+            </button>
+            <button type="button" id="optDelivery" onclick="setMode('delivery')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer">
+              Yetkazib berish
+            </button>
+          </div>
+
+          <div id="modeTableBox">
+            <label class="block text-xs text-gray-600 mb-1">Stol raqami</label>
+            <input id="cartTableInput" type="text" placeholder="Masalan: 1"
+              class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
+          </div>
+
+          <div id="modeDeliveryBox" class="hidden space-y-2.5">
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Ismingiz *</label>
+              <input id="cartNameInput" type="text" placeholder="Ismingiz"
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Telefon raqam *</label>
+              <input id="cartPhoneInput" type="tel" placeholder="+998 90 123 45 67"
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Manzil *</label>
+              <input id="cartAddrInput" type="text" placeholder="Ko‘cha, uy raqami..."
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- To'lov usuli -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-3.5 space-y-2.5 shadow-xs">
+          <div class="text-xs font-extrabold text-gray-900">To‘lov usuli</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="payCashBtn" onclick="pickPay('Naqd')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer">
+              Naqd
+            </button>
+            <button type="button" id="payCardBtn" onclick="pickPay('Karta / Click / Payme')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold border border-purple-200 text-purple-800 bg-purple-50/50 cursor-pointer">
+              Karta / Click / Payme
+            </button>
+          </div>
+        </div>
+
+        <button onclick="submitOrderNow()" id="sendOrderActionBtn"
+          class="w-full py-3.5 rounded-2xl bg-purple-700 hover:bg-purple-800 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+          Buyurtmani yuborish
+        </button>
+        <p id="cartOrderMsg" class="text-xs font-bold text-emerald-600 text-center min-h-[18px]"></p>
+      </section>
+
+      <!-- 4. MANZIL -->
+      <section id="panel-location" class="hidden px-4 py-4 space-y-3">
         <div class="bg-purple-50/90 border border-purple-100 rounded-2xl p-4 space-y-2 shadow-xs">
           <h2 class="text-sm font-extrabold text-purple-900">Manzil va ma’lumot</h2>
-          <p id="infoAddr" class="text-xs text-gray-700">Manzil Admin panel orqali kiritiladi</p>
-          <p id="infoHours" class="text-xs text-gray-700">Ish vaqti: 09:00 — 23:00</p>
-          <p id="infoWifi" class="text-xs text-gray-700"></p>
+          <p id="locInfoAddr" class="text-xs text-gray-700">Manzil Admin panel orqali kiritiladi</p>
+          <p id="locInfoHours" class="text-xs text-gray-700">Ish vaqti: 09:00 — 23:00</p>
+          <p id="locInfoWifi" class="text-xs text-gray-700"></p>
         </div>
-        <button onclick="switchTab('menu')"
+        <button onclick="goTab('menu')"
           class="w-full py-3 rounded-2xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">
           Menyuga o‘tish
         </button>
       </section>
 
-      <!-- 4. PROFIL -->
-      <section id="sec-profile" class="hidden px-4 py-4 space-y-4">
+      <!-- 5. PROFIL (PASTKI OXIRGI ODAM BELGISI) -->
+      <section id="panel-profile" class="hidden px-4 py-4 space-y-4">
         <div class="bg-purple-50/90 border border-purple-100 rounded-2xl p-4 space-y-3 shadow-xs">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-full bg-purple-700 text-white flex items-center justify-center shrink-0 shadow">
@@ -197,23 +275,23 @@
           </div>
 
           <div class="space-y-2 pt-1">
-            <input id="uName" type="text" placeholder="Ismingiz"
+            <input id="profNameInp" type="text" placeholder="Ismingiz"
               class="w-full px-3 py-2.5 rounded-xl bg-white border border-purple-200 text-xs text-gray-800 focus:outline-none focus:border-purple-600" />
-            <input id="uPhone" type="tel" placeholder="Telefon (+998 ...)"
+            <input id="profPhoneInp" type="tel" placeholder="Telefon (+998 ...)"
               class="w-full px-3 py-2.5 rounded-xl bg-white border border-purple-200 text-xs text-gray-800 focus:outline-none focus:border-purple-600" />
-            <input id="uAddr" type="text" placeholder="Yetkazish manzili"
+            <input id="profAddrInp" type="text" placeholder="Yetkazish manzili"
               class="w-full px-3 py-2.5 rounded-xl bg-white border border-purple-200 text-xs text-gray-800 focus:outline-none focus:border-purple-600" />
-            <button onclick="saveUserProfile()"
+            <button onclick="saveProfileInfo()"
               class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shadow-sm transition cursor-pointer">
               Saqlash
             </button>
           </div>
-          <p id="uSavedMsg" class="text-xs text-emerald-600 font-semibold min-h-[16px]"></p>
+          <p id="profSaveStatus" class="text-xs text-emerald-600 font-semibold min-h-[16px]"></p>
         </div>
 
         <div class="space-y-2">
           <h3 class="text-sm font-extrabold text-gray-900">So‘nggi buyurtmalarim</h3>
-          <div id="userOrdersBox" class="space-y-2">
+          <div id="profileOrdersList" class="space-y-2">
             <div class="text-xs text-gray-400 py-5 text-center bg-gray-50 rounded-xl">Hozircha buyurtma berilmagan.</div>
           </div>
         </div>
@@ -227,7 +305,7 @@
 
     <!-- PASTKI 5 TALIK PANEL -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur border-t border-purple-100 px-2 py-2 flex items-center justify-around z-30 shadow-lg">
-      <button onclick="switchTab('home')" id="navBtn-home"
+      <button onclick="goTab('home')" id="btab-home"
         class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-purple-700 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/>
@@ -235,23 +313,23 @@
         <span>Asosiy</span>
       </button>
 
-      <button onclick="switchTab('menu')" id="navBtn-menu"
+      <button onclick="goTab('menu')" id="btab-menu"
         class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-gray-400 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M8 3v6a2 2 0 004 0V3M16 3v7a3 3 0 003 3v8"/>
         </svg>
         <span>Menyu</span>
       </button>
 
-      <button onclick="openCartModal()" id="navBtn-cart"
+      <button onclick="goTab('cart')" id="btab-cart"
         class="relative flex flex-col items-center gap-0.5 text-[10px] font-semibold text-gray-400 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9"/>
         </svg>
-        <span>Savat (<span id="bottomCartQty">0</span>)</span>
+        <span>Savat (<span id="bottomCartCount">0</span>)</span>
       </button>
 
-      <button onclick="switchTab('location')" id="navBtn-location"
+      <button onclick="goTab('location')" id="btab-location"
         class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-gray-400 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
@@ -260,7 +338,7 @@
         <span>Manzil</span>
       </button>
 
-      <button onclick="switchTab('profile')" id="navBtn-profile"
+      <button onclick="goTab('profile')" id="btab-profile"
         class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-gray-400 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -270,193 +348,145 @@
     </nav>
   </div>
 
-  <!-- SAVAT MODALI -->
-  <div id="cartSheet" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md bg-white text-gray-900 rounded-t-3xl sm:rounded-2xl p-5 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <h2 class="text-base font-extrabold text-gray-900">Savat</h2>
-        <button onclick="closeCartModal()" class="text-xs px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold cursor-pointer">
-          Yopish
-        </button>
-      </div>
-
-      <div id="sheetItems" class="space-y-2"></div>
-
-      <div class="flex items-center justify-between text-sm font-extrabold text-purple-800 border-t border-gray-100 pt-3">
-        <span>Jami summa:</span>
-        <span id="sheetTotal">0 so‘m</span>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="tabOrderTable" onclick="chooseOrderType('table')"
-          class="py-2 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer">
-          Stolga buyurtma
-        </button>
-        <button type="button" id="tabOrderDelivery" onclick="chooseOrderType('delivery')"
-          class="py-2 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer">
-          Yetkazib berish
-        </button>
-      </div>
-
-      <div id="boxTableNum">
-        <label class="block text-xs text-gray-600 mb-1">Stol raqami</label>
-        <input id="inpTableNum" type="text" placeholder="Masalan: 1"
-          class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
-      </div>
-
-      <div id="boxDeliveryInfo" class="hidden space-y-2.5">
-        <div>
-          <label class="block text-xs text-gray-600 mb-1">Ismingiz *</label>
-          <input id="inpName" type="text" placeholder="Ismingiz"
-            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
-        </div>
-        <div>
-          <label class="block text-xs text-gray-600 mb-1">Telefon raqam *</label>
-          <input id="inpPhone" type="tel" placeholder="+998 90 123 45 67"
-            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
-        </div>
-        <div>
-          <label class="block text-xs text-gray-600 mb-1">Manzil *</label>
-          <input id="inpAddr" type="text" placeholder="Ko‘cha, uy raqami..."
-            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-purple-600" />
-        </div>
-      </div>
-
-      <button onclick="placeOrder()" id="placeOrderBtn"
-        class="w-full py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-        Buyurtmani yuborish
-      </button>
-      <p id="orderFeedback" class="text-xs font-semibold text-emerald-600 text-center min-h-[18px]"></p>
-    </div>
-  </div>
-
   <script>
     const SUPABASE_URL = "https://rygwirvborhxuradleis.supabase.co";
     const SUPABASE_KEY = "sb_publishable_VFIT3lpcW1bE67wpz-Ok4g_xknPxxB7";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const qs = new URLSearchParams(window.location.search);
-    let shopSlug = qs.get("shop") || "";
-    let tableNum = qs.get("table") || "";
-    let activeCat = "Barchasi";
-    let menuDishes = [];
-    let basket = [];
-    let orderKind = "table";
-    let liveSub = null;
+    const params = new URLSearchParams(window.location.search);
+    let currentSlug = params.get("shop") || "";
+    let currentTable = params.get("table") || "";
+    let selectedCat = "Barchasi";
+    let dishes = [];
+    let cart = [];
+    let orderMode = "table";
+    let payMethod = "Naqd";
+    let rtSub = null;
 
-    function esc(v) {
-      return String(v || "").replace(/[&<>"']/g, (c) => ({
+    const dishPlateIcon = `
+      <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v6a2 2 0 004 0V4M6 10v10M18 4v16M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+      </svg>
+    `;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+      }[m]));
     }
 
-    function money(n) {
+    function fmtMoney(n) {
       return Number(n || 0).toLocaleString("uz-UZ") + " so‘m";
     }
 
-    function switchTab(name) {
-      ["home", "menu", "location", "profile"].forEach((t) => {
-        document.getElementById("sec-" + t).classList.toggle("hidden", t !== name);
-        const el = document.getElementById("navBtn-" + t);
-        if (el) {
-          el.className = "flex flex-col items-center gap-0.5 text-[10px] font-bold cursor-pointer " +
-            (t === name ? "text-purple-700" : "text-gray-400");
+    function goTab(tabName) {
+      ["home", "menu", "cart", "location", "profile"].forEach((t) => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== tabName);
+        const btn = document.getElementById("btab-" + t);
+        if (btn) {
+          btn.className = "flex flex-col items-center gap-0.5 text-[10px] font-bold cursor-pointer " +
+            (t === tabName ? "text-purple-700" : "text-gray-400");
         }
       });
-      if (name === "profile") drawUserOrders();
+      if (tabName === "cart") {
+        if (currentTable) document.getElementById("cartTableInput").value = currentTable;
+        renderCartPage();
+      }
+      if (tabName === "profile") renderProfileOrders();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function refreshTableBadge() {
-      document.getElementById("tableBadge").textContent = tableNum ? ("Stol № " + tableNum) : "Stol: —";
-      const inp = document.getElementById("inpTableNum");
-      if (inp && tableNum) inp.value = tableNum;
+    function updateTableBadge() {
+      document.getElementById("tablePill").textContent = currentTable ? ("Stol № " + currentTable) : "Stol: —";
+      const inp = document.getElementById("cartTableInput");
+      if (inp && currentTable) inp.value = currentTable;
     }
 
-    function parseMeta(raw) {
+    function parseConfig(raw) {
       if (!raw) return {};
       try {
-        const d = JSON.parse(raw);
-        return typeof d === "object" && d !== null ? d : {};
+        const obj = JSON.parse(raw);
+        return typeof obj === "object" && obj !== null ? obj : {};
       } catch {
         return {};
       }
     }
 
-    function applyShop(shop) {
+    function applyShopHeader(shop) {
       if (!shop) return;
-      const meta = parseMeta(shop.custom_code);
-      document.getElementById("restName").textContent = shop.name;
-      document.getElementById("brandCircle").textContent = (shop.name || "MENU").slice(0, 6).toUpperCase();
-      document.getElementById("restTagline").textContent = meta.description || "Restoran menyusi va onlayn buyurtma";
-      document.getElementById("restHours").textContent = meta.hours || "Ish vaqti: 09:00 — 23:00";
-      document.getElementById("restWifi").textContent = shop.wifi ? ("Wi-Fi: " + shop.wifi) : "";
+      const cfg = parseConfig(shop.custom_code);
+      document.getElementById("shopTitle").textContent = shop.name;
+      document.getElementById("shopEmblem").textContent = (shop.name || "MENU").slice(0, 6).toUpperCase();
+      document.getElementById("shopSub").textContent = cfg.description || "Restoran menyusi va onlayn buyurtma";
+      document.getElementById("shopTime").textContent = cfg.hours || "Ish vaqti: 09:00 — 23:00";
+      document.getElementById("shopWifiLine").textContent = shop.wifi ? ("Wi-Fi: " + shop.wifi) : "";
 
-      if (meta.phone) {
-        document.getElementById("telText").textContent = meta.phone;
-        document.getElementById("telAction").href = "tel:" + meta.phone.replace(/[^+\d]/g, "");
+      if (cfg.phone) {
+        document.getElementById("callBtnText").textContent = cfg.phone;
+        document.getElementById("callBtn").href = "tel:" + cfg.phone.replace(/[^+\d]/g, "");
       }
-      if (meta.address) {
-        document.getElementById("locBtnText").textContent = meta.address;
-        document.getElementById("infoAddr").textContent = "Manzil: " + meta.address;
+      if (cfg.address) {
+        document.getElementById("locBtnLabel").textContent = cfg.address;
+        document.getElementById("locInfoAddr").textContent = "Manzil: " + cfg.address;
       }
-      document.getElementById("infoHours").textContent = meta.hours || "Ish vaqti: 09:00 — 23:00";
-      document.getElementById("infoWifi").textContent = shop.wifi ? ("Wi-Fi: " + shop.wifi) : "";
+      document.getElementById("locInfoHours").textContent = cfg.hours || "Ish vaqti: 09:00 — 23:00";
+      document.getElementById("locInfoWifi").textContent = shop.wifi ? ("Wi-Fi: " + shop.wifi) : "";
 
-      if (meta.instagram) document.getElementById("socIg").href = meta.instagram;
-      if (meta.telegram) document.getElementById("socTg").href = meta.telegram;
-      if (meta.facebook) document.getElementById("socFb").href = meta.facebook;
-      if (meta.youtube) document.getElementById("socYt").href = meta.youtube;
+      if (cfg.instagram) document.getElementById("linkIg").href = cfg.instagram;
+      if (cfg.telegram) document.getElementById("linkTg").href = cfg.telegram;
+      if (cfg.facebook) document.getElementById("linkFb").href = cfg.facebook;
+      if (cfg.youtube) document.getElementById("linkYt").href = cfg.youtube;
     }
 
-    function copyLink() {
+    function shareUrl() {
       navigator.clipboard.writeText(window.location.href);
       alert("Havola nusxalandi!");
     }
 
-    function hydrateProfile() {
+    function loadProfile() {
       try {
-        const p = JSON.parse(localStorage.getItem("natija_user_prof") || "{}");
+        const p = JSON.parse(localStorage.getItem("natija_prof_data") || "{}");
         if (p.name) {
-          document.getElementById("uName").value = p.name;
-          document.getElementById("inpName").value = p.name;
+          document.getElementById("profNameInp").value = p.name;
+          document.getElementById("cartNameInput").value = p.name;
         }
         if (p.phone) {
-          document.getElementById("uPhone").value = p.phone;
-          document.getElementById("inpPhone").value = p.phone;
+          document.getElementById("profPhoneInp").value = p.phone;
+          document.getElementById("cartPhoneInput").value = p.phone;
         }
         if (p.address) {
-          document.getElementById("uAddr").value = p.address;
-          document.getElementById("inpAddr").value = p.address;
+          document.getElementById("profAddrInp").value = p.address;
+          document.getElementById("cartAddrInput").value = p.address;
         }
       } catch {}
     }
 
-    function saveUserProfile() {
+    function saveProfileInfo() {
       const p = {
-        name: document.getElementById("uName").value.trim(),
-        phone: document.getElementById("uPhone").value.trim(),
-        address: document.getElementById("uAddr").value.trim()
+        name: document.getElementById("profNameInp").value.trim(),
+        phone: document.getElementById("profPhoneInp").value.trim(),
+        address: document.getElementById("profAddrInp").value.trim()
       };
-      localStorage.setItem("natija_user_prof", JSON.stringify(p));
-      document.getElementById("inpName").value = p.name;
-      document.getElementById("inpPhone").value = p.phone;
-      document.getElementById("inpAddr").value = p.address;
-      document.getElementById("uSavedMsg").textContent = "Ma’lumotlar saqlandi!";
+      localStorage.setItem("natija_prof_data", JSON.stringify(p));
+      document.getElementById("cartNameInput").value = p.name;
+      document.getElementById("cartPhoneInput").value = p.phone;
+      document.getElementById("cartAddrInput").value = p.address;
+      document.getElementById("profSaveStatus").textContent = "Ma’lumotlar saqlandi!";
     }
 
-    function pushOrderHistory(item) {
+    function saveOrderHistory(ord) {
       try {
-        const arr = JSON.parse(localStorage.getItem("natija_order_hist") || "[]");
-        arr.unshift(item);
-        localStorage.setItem("natija_order_hist", JSON.stringify(arr.slice(0, 15)));
+        const arr = JSON.parse(localStorage.getItem("natija_orders_log") || "[]");
+        arr.unshift(ord);
+        localStorage.setItem("natija_orders_log", JSON.stringify(arr.slice(0, 15)));
       } catch {}
     }
 
-    function drawUserOrders() {
-      const box = document.getElementById("userOrdersBox");
+    function renderProfileOrders() {
+      const box = document.getElementById("profileOrdersList");
       let arr = [];
       try {
-        arr = JSON.parse(localStorage.getItem("natija_order_hist") || "[]");
+        arr = JSON.parse(localStorage.getItem("natija_orders_log") || "[]");
       } catch {}
 
       if (arr.length === 0) {
@@ -468,280 +498,294 @@
         <div class="p-3 rounded-xl bg-gray-50 border border-gray-100 text-xs space-y-1">
           <div class="flex items-center justify-between font-bold text-gray-900">
             <span>${esc(o.shop_name || o.shop_slug)}</span>
-            <span class="text-purple-700">${money(o.total)}</span>
+            <span class="text-purple-700">${fmtMoney(o.total)}</span>
           </div>
           <div class="text-gray-500">
-            ${o.order_type === "delivery" ? ("Yetkazish: " + esc(o.customer_address)) : ("Stol № " + esc(o.table_number || "—"))}
+            ${o.order_type === "delivery" ? ("Yetkazish: " + esc(o.customer_address)) : ("Stol № " + esc(o.table_number || "—"))} • ${esc(o.pay_method || "Naqd")}
           </div>
         </div>
       `).join("");
     }
 
-    async function initMenuApp() {
-      hydrateProfile();
-      refreshTableBadge();
+    async function initApp() {
+      loadProfile();
+      updateTableBadge();
 
       const { data, error } = await db.from("restaurants").select("*").eq("active", true);
-      const sel = document.getElementById("restSelect");
+      const sel = document.getElementById("shopDropdown");
 
       if (error || !data || data.length === 0) {
-        document.getElementById("restName").textContent = "Faol restoran topilmadi";
+        document.getElementById("shopTitle").textContent = "Faol restoran topilmadi";
         sel.innerHTML = `<option value="">Restoran yo‘q</option>`;
         return;
       }
 
-      if (!shopSlug || !data.some((r) => r.slug === shopSlug)) {
-        shopSlug = data[0].slug;
+      if (!currentSlug || !data.some((r) => r.slug === currentSlug)) {
+        currentSlug = data[0].slug;
       }
 
-      sel.innerHTML = data.map((r) => `<option value="${esc(r.slug)}" ${r.slug === shopSlug ? "selected" : ""}>${esc(r.name)}</option>`).join("");
-      applyShop(data.find((r) => r.slug === shopSlug));
+      sel.innerHTML = data.map((r) => `<option value="${esc(r.slug)}" ${r.slug === currentSlug ? "selected" : ""}>${esc(r.name)}</option>`).join("");
+      applyShopHeader(data.find((r) => r.slug === currentSlug));
       await Promise.all([loadTables(), loadDishes()]);
-      listenRealtime();
+      subscribeRealtime();
     }
 
-    async function handleShopChange() {
-      shopSlug = document.getElementById("restSelect").value;
-      tableNum = "";
-      document.getElementById("tblSelect").value = "";
-      refreshTableBadge();
+    async function onShopSwitch() {
+      currentSlug = document.getElementById("shopDropdown").value;
+      currentTable = "";
+      document.getElementById("tableDropdown").value = "";
+      updateTableBadge();
 
-      const { data } = await db.from("restaurants").select("*").eq("slug", shopSlug).maybeSingle();
-      applyShop(data);
+      const { data } = await db.from("restaurants").select("*").eq("slug", currentSlug).maybeSingle();
+      applyShopHeader(data);
       await Promise.all([loadTables(), loadDishes()]);
-      listenRealtime();
+      subscribeRealtime();
     }
 
     async function loadTables() {
-      const { data } = await db.from("tables").select("*").eq("shop_slug", shopSlug).order("created_at", { ascending: true });
-      const sel = document.getElementById("tblSelect");
+      const { data } = await db.from("tables").select("*").eq("shop_slug", currentSlug).order("created_at", { ascending: true });
+      const sel = document.getElementById("tableDropdown");
       const rows = data || [];
       sel.innerHTML = `<option value="">Yetkazish / Stol tanlanmagan</option>` +
-        rows.map((t) => `<option value="${esc(t.table_number)}" ${String(t.table_number) === String(tableNum) ? "selected" : ""}>${esc(t.label)} (№ ${esc(t.table_number)})</option>`).join("");
+        rows.map((t) => `<option value="${esc(t.table_number)}" ${String(t.table_number) === String(currentTable) ? "selected" : ""}>${esc(t.label)} (№ ${esc(t.table_number)})</option>`).join("");
     }
 
-    function handleTableChange() {
-      tableNum = document.getElementById("tblSelect").value;
-      refreshTableBadge();
+    function onTableSwitch() {
+      currentTable = document.getElementById("tableDropdown").value;
+      updateTableBadge();
     }
 
-    function listenRealtime() {
-      if (liveSub) db.removeChannel(liveSub);
-      liveSub = db.channel("rt-menu-" + shopSlug)
-        .on("postgres_changes", { event: "*", schema: "public", table: "dishes", filter: `shop_slug=eq.${shopSlug}` }, () => loadDishes())
-        .on("postgres_changes", { event: "*", schema: "public", table: "tables", filter: `shop_slug=eq.${shopSlug}` }, () => loadTables())
+    function subscribeRealtime() {
+      if (rtSub) db.removeChannel(rtSub);
+      rtSub = db.channel("menu-sync-" + currentSlug)
+        .on("postgres_changes", { event: "*", schema: "public", table: "dishes", filter: `shop_slug=eq.${currentSlug}` }, () => loadDishes())
+        .on("postgres_changes", { event: "*", schema: "public", table: "tables", filter: `shop_slug=eq.${currentSlug}` }, () => loadTables())
         .subscribe();
     }
 
     async function loadDishes() {
-      const { data, error } = await db.from("dishes").select("*").eq("shop_slug", shopSlug).order("created_at", { ascending: false });
-      const box = document.getElementById("dishCards");
+      const { data, error } = await db.from("dishes").select("*").eq("shop_slug", currentSlug).order("created_at", { ascending: false });
+      const box = document.getElementById("menuDishesList");
       if (error) {
         box.innerHTML = `<div class="text-xs text-red-500 text-center py-6">Xato: ${esc(error.message)}</div>`;
         return;
       }
-      menuDishes = (data || []).filter((d) => d.available !== false);
+      dishes = (data || []).filter((d) => d.available !== false);
       renderCategories();
       renderDishes();
     }
 
     function renderCategories() {
-      const cats = [...new Set(menuDishes.map((d) => d.category || "Taomlar"))];
-      if (activeCat !== "Barchasi" && !cats.includes(activeCat)) {
-        activeCat = "Barchasi";
+      const cats = [...new Set(dishes.map((d) => d.category || "Taomlar"))];
+      if (selectedCat !== "Barchasi" && !cats.includes(selectedCat)) {
+        selectedCat = "Barchasi";
       }
 
-      document.getElementById("catPills").innerHTML = ["Barchasi", ...cats].map((c) => {
-        const active = c === activeCat;
-        return `<button onclick="pickCategory('${esc(c)}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer transition ${active ? "bg-purple-700 text-white shadow-xs" : "bg-purple-50 text-purple-800 hover:bg-purple-100"}">${esc(c)}</button>`;
+      document.getElementById("catTabRow").innerHTML = ["Barchasi", ...cats].map((c) => {
+        const active = c === selectedCat;
+        return `<button onclick="selectCat('${esc(c)}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer transition ${active ? "bg-purple-700 text-white shadow-xs" : "bg-purple-50 text-purple-800 hover:bg-purple-100"}">${esc(c)}</button>`;
       }).join("");
 
-      document.getElementById("catRows").innerHTML = cats.map((c) => {
-        const active = c === activeCat;
+      document.getElementById("catMenuList").innerHTML = cats.map((c) => {
+        const active = c === selectedCat;
         return `
-          <button onclick="pickCategory('${esc(c)}')"
+          <button onclick="selectCat('${esc(c)}')"
             class="w-full px-4 py-3 flex items-center justify-between text-left text-sm transition cursor-pointer ${active ? "bg-purple-50 font-bold text-purple-900" : "hover:bg-gray-50 text-gray-700 font-medium"}">
-            <span class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+            <span class="flex items-center gap-3">
+              ${dishPlateIcon}
               <span>${esc(c)}</span>
             </span>
-            <span class="text-gray-400 text-base">›</span>
+            <span class="text-gray-400 text-lg leading-none">›</span>
           </button>
         `;
       }).join("");
     }
 
-    function pickCategory(cat) {
-      activeCat = cat;
-      document.getElementById("activeCatTitle").textContent = cat;
+    function selectCat(cat) {
+      selectedCat = cat;
+      document.getElementById("catHeading").textContent = cat;
       renderCategories();
       renderDishes();
     }
 
-    function getItemQty(id) {
-      const found = basket.find((i) => i.id === id);
-      return found ? found.qty : 0;
+    function qtyInCart(id) {
+      const f = cart.find((i) => i.id === id);
+      return f ? f.qty : 0;
     }
 
     function renderDishes() {
-      const box = document.getElementById("dishCards");
-      const list = activeCat === "Barchasi"
-        ? menuDishes
-        : menuDishes.filter((d) => (d.category || "Taomlar") === activeCat);
+      const box = document.getElementById("menuDishesList");
+      const list = selectedCat === "Barchasi"
+        ? dishes
+        : dishes.filter((d) => (d.category || "Taomlar") === selectedCat);
 
-      document.getElementById("dishTotalBadge").textContent = list.length + " ta";
+      document.getElementById("catDishCount").textContent = list.length + " ta";
 
       if (list.length === 0) {
-        box.innerHTML = `<div class="text-xs text-gray-400 py-8 text-center bg-gray-50 rounded-2xl">Bu bo‘limda hozircha taomlar yo‘q.</div>`;
+        box.innerHTML = `<div class="text-xs text-gray-400 py-8 text-center bg-gray-50 rounded-2xl">Bu kategoriyada hozircha taomlar yo‘q.</div>`;
         return;
       }
 
       box.innerHTML = list.map((d) => {
-        const qty = getItemQty(d.id);
+        const qty = qtyInCart(d.id);
         return `
-          <div class="border ${qty > 0 ? "border-purple-300 bg-purple-50/20" : "border-gray-100 bg-white"} rounded-2xl p-3.5 shadow-xs flex items-center justify-between gap-3 transition">
-            <div class="flex items-center gap-3 min-w-0">
-              ${d.image ? `<img src="${esc(d.image)}" alt="${esc(d.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-100" onerror="this.style.display='none'" />` : ""}
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <h4 class="font-bold text-gray-900 text-sm truncate">${esc(d.name)}</h4>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 font-semibold">${esc(d.category || "Taomlar")}</span>
+          <div class="border ${qty > 0 ? "border-purple-300 bg-purple-50/15" : "border-gray-100 bg-white"} rounded-2xl overflow-hidden shadow-xs transition">
+            ${d.image ? `<img src="${esc(d.image)}" alt="${esc(d.name)}" class="w-full h-44 object-cover border-b border-gray-100" onerror="this.style.display='none'" />` : ""}
+            <div class="p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-gray-900 text-sm">${esc(d.name)}</h4>
+                  ${d.description ? `<p class="text-xs text-gray-500 mt-0.5">${esc(d.description)}</p>` : ""}
                 </div>
-                ${d.description ? `<p class="text-[11px] text-gray-500 line-clamp-1 mt-0.5">${esc(d.description)}</p>` : ""}
-                <div class="font-extrabold text-gray-900 text-sm mt-1">${money(d.price)}</div>
+                <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 font-bold shrink-0">${esc(d.category || "Taomlar")}</span>
               </div>
-            </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="changeItemQty('${esc(d.id)}', -1)"
-                class="w-7 h-7 rounded-full border border-pink-400 text-pink-600 font-bold flex items-center justify-center hover:bg-pink-50 cursor-pointer">
-                −
-              </button>
-              <span class="text-xs font-extrabold w-4 text-center">${qty}</span>
-              <button onclick="changeItemQty('${esc(d.id)}', 1)"
-                class="w-7 h-7 rounded-full border border-emerald-500 text-emerald-600 font-bold flex items-center justify-center hover:bg-emerald-50 cursor-pointer">
-                +
-              </button>
+              <div class="flex items-center justify-between pt-1">
+                <span class="font-extrabold text-gray-900 text-sm">${fmtMoney(d.price)}</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="changeQty('${esc(d.id)}', -1)"
+                    class="w-7 h-7 rounded-full border border-pink-400 text-pink-600 font-bold flex items-center justify-center hover:bg-pink-50 cursor-pointer">
+                    −
+                  </button>
+                  <span class="text-xs font-extrabold w-4 text-center">${qty}</span>
+                  <button onclick="changeQty('${esc(d.id)}', 1)"
+                    class="w-7 h-7 rounded-full border border-emerald-500 text-emerald-600 font-bold flex items-center justify-center hover:bg-emerald-50 cursor-pointer">
+                    +
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function changeItemQty(id, delta) {
-      const dish = menuDishes.find((d) => d.id === id);
-      if (!dish) return;
-      const idx = basket.findIndex((i) => i.id === id);
+    function changeQty(id, delta) {
+      const d = dishes.find((x) => x.id === id);
+      if (!d) return;
+      const idx = cart.findIndex((x) => x.id === id);
       if (idx === -1 && delta > 0) {
-        basket.push({ id: dish.id, name: dish.name, price: Number(dish.price || 0), qty: 1 });
+        cart.push({ id: d.id, name: d.name, price: Number(d.price || 0), image: d.image || "", qty: 1 });
       } else if (idx !== -1) {
-        basket[idx].qty += delta;
-        if (basket[idx].qty <= 0) basket.splice(idx, 1);
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
       }
-      updateBasketBadges();
+      refreshCartCount();
       renderDishes();
-      if (!document.getElementById("cartSheet").classList.contains("hidden")) {
-        renderBasketSheet();
+      if (!document.getElementById("panel-cart").classList.contains("hidden")) {
+        renderCartPage();
       }
     }
 
-    function updateBasketBadges() {
-      const n = basket.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("topCartQty").textContent = n;
-      document.getElementById("bottomCartQty").textContent = n;
+    function refreshCartCount() {
+      const n = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("topCartCount").textContent = n;
+      document.getElementById("bottomCartCount").textContent = n;
     }
 
-    function openCartModal() {
-      document.getElementById("orderFeedback").textContent = "";
-      if (tableNum) document.getElementById("inpTableNum").value = tableNum;
-      renderBasketSheet();
-      document.getElementById("cartSheet").classList.remove("hidden");
-    }
+    function renderCartPage() {
+      const box = document.getElementById("cartPageItems");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartPageTotal").textContent = fmtMoney(total);
 
-    function closeCartModal() {
-      document.getElementById("cartSheet").classList.add("hidden");
-    }
-
-    function renderBasketSheet() {
-      const box = document.getElementById("sheetItems");
-      const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById("sheetTotal").textContent = money(total);
-
-      if (basket.length === 0) {
-        box.innerHTML = `<div class="text-xs text-gray-400 py-6 text-center bg-gray-50 rounded-xl">Savat bo‘sh. Taom tanlang.</div>`;
+      if (cart.length === 0) {
+        box.innerHTML = `<div class="text-xs text-gray-400 py-8 text-center bg-gray-50 rounded-2xl border border-gray-100">Savat bo‘sh. Menyudan taom qo‘shing.</div>`;
         return;
       }
 
-      box.innerHTML = basket.map((item) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-100">
-          <div>
-            <div class="text-xs font-bold text-gray-900">${esc(item.name)}</div>
-            <div class="text-[11px] text-gray-500">${money(item.price)}</div>
+      box.innerHTML = cart.map((item) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-gray-100 shadow-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-gray-100" onerror="this.style.display='none'" />` : ""}
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-gray-900 truncate">${esc(item.name)}</div>
+              <div class="text-xs font-bold text-purple-700 mt-0.5">${fmtMoney(item.price * item.qty)}</div>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeItemQty('${esc(item.id)}', -1)" class="w-6 h-6 rounded-full bg-white border border-gray-300 text-xs font-bold cursor-pointer">−</button>
-            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-            <button onclick="changeItemQty('${esc(item.id)}', 1)" class="w-6 h-6 rounded-full bg-white border border-gray-300 text-xs font-bold cursor-pointer">+</button>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="changeQty('${esc(item.id)}', -1)"
+              class="w-7 h-7 rounded-full border border-pink-400 text-pink-600 font-bold flex items-center justify-center hover:bg-pink-50 cursor-pointer">
+              −
+            </button>
+            <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+            <button onclick="changeQty('${esc(item.id)}', 1)"
+              class="w-7 h-7 rounded-full border border-emerald-500 text-emerald-600 font-bold flex items-center justify-center hover:bg-emerald-50 cursor-pointer">
+              +
+            </button>
           </div>
         </div>
       `).join("");
     }
 
-    function chooseOrderType(kind) {
-      orderKind = kind;
-      const tBtn = document.getElementById("tabOrderTable");
-      const dBtn = document.getElementById("tabOrderDelivery");
-      if (kind === "table") {
-        tBtn.className = "py-2 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer";
-        dBtn.className = "py-2 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer";
-        document.getElementById("boxTableNum").classList.remove("hidden");
-        document.getElementById("boxDeliveryInfo").classList.add("hidden");
+    function setMode(mode) {
+      orderMode = mode;
+      const tBtn = document.getElementById("optTable");
+      const dBtn = document.getElementById("optDelivery");
+      if (mode === "table") {
+        tBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white shadow-xs cursor-pointer";
+        dBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer";
+        document.getElementById("modeTableBox").classList.remove("hidden");
+        document.getElementById("modeDeliveryBox").classList.add("hidden");
       } else {
-        dBtn.className = "py-2 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer";
-        tBtn.className = "py-2 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer";
-        document.getElementById("boxDeliveryInfo").classList.remove("hidden");
-        document.getElementById("boxTableNum").classList.add("hidden");
+        dBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white shadow-xs cursor-pointer";
+        tBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer";
+        document.getElementById("modeDeliveryBox").classList.remove("hidden");
+        document.getElementById("modeTableBox").classList.add("hidden");
       }
     }
 
-    async function placeOrder() {
-      const fb = document.getElementById("orderFeedback");
-      const btn = document.getElementById("placeOrderBtn");
-      fb.textContent = "";
-      fb.className = "text-xs font-semibold text-emerald-600 text-center min-h-[18px]";
+    function pickPay(method) {
+      payMethod = method;
+      const cashBtn = document.getElementById("payCashBtn");
+      const cardBtn = document.getElementById("payCardBtn");
+      if (method === "Naqd") {
+        cashBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer";
+        cardBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold border border-purple-200 text-purple-800 bg-purple-50/50 cursor-pointer";
+      } else {
+        cardBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer";
+        cashBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold border border-purple-200 text-purple-800 bg-purple-50/50 cursor-pointer";
+      }
+    }
 
-      if (basket.length === 0) {
-        fb.textContent = "Avval savatga taom qo‘shing.";
-        fb.className = "text-xs font-semibold text-red-500 text-center min-h-[18px]";
+    async function submitOrderNow() {
+      const msg = document.getElementById("cartOrderMsg");
+      const btn = document.getElementById("sendOrderActionBtn");
+      msg.textContent = "";
+      msg.className = "text-xs font-bold text-emerald-600 text-center min-h-[18px]";
+
+      if (cart.length === 0) {
+        msg.textContent = "Avval savatga taom qo‘shing.";
+        msg.className = "text-xs font-bold text-red-500 text-center min-h-[18px]";
         return;
       }
 
-      const table_number = document.getElementById("inpTableNum").value.trim() || tableNum;
-      const customer_name = document.getElementById("inpName").value.trim();
-      const customer_phone = document.getElementById("inpPhone").value.trim();
-      const customer_address = document.getElementById("inpAddr").value.trim();
+      const table_number = document.getElementById("cartTableInput").value.trim() || currentTable;
+      const customer_name = document.getElementById("cartNameInput").value.trim();
+      const customer_phone = document.getElementById("cartPhoneInput").value.trim();
+      const customer_address = document.getElementById("cartAddrInput").value.trim();
 
-      if (orderKind === "delivery" && (!customer_name || !customer_phone || !customer_address)) {
-        fb.textContent = "Yetkazib berish uchun ism, telefon va manzilni kiriting.";
-        fb.className = "text-xs font-semibold text-red-500 text-center min-h-[18px]";
+      if (orderMode === "delivery" && (!customer_name || !customer_phone || !customer_address)) {
+        msg.textContent = "Yetkazib berish uchun ism, telefon va manzilni kiriting.";
+        msg.className = "text-xs font-bold text-red-500 text-center min-h-[18px]";
         return;
       }
 
       btn.disabled = true;
       btn.textContent = "Yuborilmoqda...";
 
-      const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
-      const shopName = document.getElementById("restName").textContent;
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shopName = document.getElementById("shopTitle").textContent;
 
       const payload = {
         id: "ord_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        shop_slug: shopSlug,
-        order_type: orderKind,
-        table_number: orderKind === "table" ? table_number : "",
-        customer_name,
+        shop_slug: currentSlug,
+        order_type: orderMode,
+        table_number: orderMode === "table" ? table_number : "",
+        customer_name: customer_name || ("To‘lov: " + payMethod),
         customer_phone,
         customer_address,
-        items: basket,
+        items: cart,
         total,
         status: "new"
       };
@@ -752,20 +796,20 @@
       btn.textContent = "Buyurtmani yuborish";
 
       if (error) {
-        fb.textContent = "Xato: " + error.message;
-        fb.className = "text-xs font-semibold text-red-500 text-center min-h-[18px]";
+        msg.textContent = "Xato: " + error.message;
+        msg.className = "text-xs font-bold text-red-500 text-center min-h-[18px]";
         return;
       }
 
-      pushOrderHistory({ ...payload, shop_name: shopName });
-      basket = [];
-      updateBasketBadges();
+      saveOrderHistory({ ...payload, shop_name: shopName, pay_method: payMethod });
+      cart = [];
+      refreshCartCount();
       renderDishes();
-      renderBasketSheet();
-      fb.textContent = "Buyurtmangiz yuborildi!";
+      renderCartPage();
+      msg.textContent = "Buyurtmangiz yuborildi!";
     }
 
-    initMenuApp();
+    initApp();
   </script>
 </body>
 </html>
