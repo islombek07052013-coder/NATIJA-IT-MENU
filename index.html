@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natija IT — Premium Restoran Menyusi</title>
+  <title>Natija IT — Umumiy Restoran Menyusi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --brand-1: #4c1d95;
@@ -29,12 +30,12 @@
       color: #f8fafc;
     }
     .app-shell {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(18px);
       transition: background 0.35s ease, border-color 0.35s ease;
     }
     body.dark-mode .app-shell {
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(15, 23, 42, 0.95);
       border-color: rgba(148, 163, 184, 0.14);
     }
     .hero-banner {
@@ -91,10 +92,10 @@
 </head>
 <body class="min-h-screen pb-24">
 
-  <!-- AGAR SUPER ADMINDAN TO'LIQ MAXSUS HTML MENYU YOZILGAN BO'LSA SHU YERGA CHIQADI -->
+  <!-- AGAR SUPER ADMINDAN TO'LIQ MAXSUS HTML MENYU YOZILGAN BO'LSA -->
   <div id="customFullPageContainer" class="hidden min-h-screen"></div>
 
-  <!-- STANDART PREMIUM MENYU -->
+  <!-- UMUMIY PREMIUM MENYU -->
   <div id="standardMenuApp" class="app-shell max-w-md mx-auto min-h-screen shadow-2xl relative flex flex-col justify-between border-x border-purple-100/80">
     <div>
       <!-- YUQORI HEADER -->
@@ -142,7 +143,7 @@
             </div>
             <div class="min-w-0">
               <h1 id="restName" class="text-lg font-extrabold tracking-tight leading-snug truncate">Yuklanmoqda...</h1>
-              <p id="restTagline" class="text-xs text-purple-100 truncate mt-0.5">Restoran menyusi va onlayn buyurtma</p>
+              <p id="restTagline" class="text-xs text-purple-100 truncate mt-0.5">Natija IT • Umumiy restoran menyusi</p>
             </div>
           </div>
 
@@ -161,7 +162,7 @@
         </div>
       </header>
 
-      <!-- RESTORAN VA STOL TANLASH -->
+      <!-- UMUMIY RESTORAN VA STOL TANLASH -->
       <div class="px-4 pt-3">
         <div class="soft-box border rounded-2xl p-3 grid grid-cols-2 gap-2.5 shadow-xs">
           <div>
@@ -439,7 +440,7 @@
           Yopish
         </button>
       </div>
-      <div id="qrCanvasBox" class="p-3 bg-white rounded-2xl border border-purple-100 inline-block mx-auto"></div>
+      <div id="qrCanvasBox" class="p-3 bg-white rounded-2xl border border-purple-100 flex items-center justify-center min-h-[204px]"></div>
       <p id="qrUrlText" class="text-[10px] font-mono opacity-70 break-all"></p>
       <button onclick="copyLink()"
         class="lift-btn w-full py-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold cursor-pointer">
@@ -493,54 +494,25 @@
       document.getElementById("themeToggleBtn").textContent = isDark ? "☀️" : "🌙";
     }
 
-    function makeQrSvg(text, size = 180) {
-      const modules = 25;
-      const grid = Array.from({ length: modules }, () => Array(modules).fill(false));
-      function finder(r, c) {
-        for (let dr = -1; dr <= 7; dr++) {
-          for (let dc = -1; dc <= 7; dc++) {
-            const nr = r + dr, nc = c + dc;
-            if (nr < 0 || nr >= modules || nc < 0 || nc >= modules) continue;
-            grid[nr][nc] = (dr === 0 || dr === 6 || dc === 0 || dc === 6) || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
-          }
-        }
-      }
-      finder(0, 0);
-      finder(0, modules - 7);
-      finder(modules - 7, 0);
-      for (let i = 8; i < modules - 8; i++) {
-        grid[6][i] = i % 2 === 0;
-        grid[i][6] = i % 2 === 0;
-      }
-      let h = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        h ^= text.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      for (let r = 0; r < modules; r++) {
-        for (let c = 0; c < modules; c++) {
-          if ((r <= 7 && c <= 7) || (r <= 7 && c >= modules - 8) || (r >= modules - 8 && c <= 7) || r === 6 || c === 6) continue;
-          h ^= (r * 31 + c * 17 + text.charCodeAt(c % text.length));
-          h = Math.imul(h, 16777619);
-          grid[r][c] = ((h >>> ((r + c) % 24)) & 1) === 1;
-        }
-      }
-      const cell = size / (modules + 2);
-      let rects = "";
-      for (let r = 0; r < modules; r++) {
-        for (let c = 0; c < modules; c++) {
-          if (grid[r][c]) {
-            rects += `<rect x="${((c + 1) * cell).toFixed(2)}" y="${((r + 1) * cell).toFixed(2)}" width="${(cell + 0.15).toFixed(2)}" height="${(cell + 0.15).toFixed(2)}" fill="#1e1b4b"/>`;
-          }
-        }
-      }
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="#ffffff"/>${rects}</svg>`;
+    function buildMenuUrl() {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?shop=${encodeURIComponent(shopSlug)}${tableNum ? "&table=" + encodeURIComponent(tableNum) : ""}`;
     }
 
     function openQrModal() {
-      const base = window.location.origin + window.location.pathname;
-      const fullUrl = `${base}?shop=${encodeURIComponent(shopSlug)}${tableNum ? "&table=" + encodeURIComponent(tableNum) : ""}`;
-      document.getElementById("qrCanvasBox").innerHTML = makeQrSvg(fullUrl, 180);
+      const fullUrl = buildMenuUrl();
+      const box = document.getElementById("qrCanvasBox");
+      box.innerHTML = "";
+      if (window.QRCode) {
+        new QRCode(box, {
+          text: fullUrl,
+          width: 176,
+          height: 176,
+          colorDark: "#1e1b4b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
       document.getElementById("qrUrlText").textContent = fullUrl;
       document.getElementById("qrModal").classList.remove("hidden");
     }
@@ -640,9 +612,7 @@
     }
 
     function copyLink() {
-      const base = window.location.origin + window.location.pathname;
-      const fullUrl = `${base}?shop=${encodeURIComponent(shopSlug)}${tableNum ? "&table=" + encodeURIComponent(tableNum) : ""}`;
-      navigator.clipboard.writeText(fullUrl);
+      navigator.clipboard.writeText(buildMenuUrl());
       alert("Havola nusxalandi!");
     }
 
@@ -715,7 +685,7 @@
       hydrateProfile();
       refreshTableBadge();
 
-      const { data, error } = await db.from("restaurants").select("*").eq("active", true);
+      const { data, error } = await db.from("restaurants").select("*").eq("active", true).order("created_at", { ascending: false });
       const sel = document.getElementById("restSelect");
 
       if (error || !data || data.length === 0) {
@@ -732,6 +702,10 @@
       applyShop(data.find((r) => r.slug === shopSlug));
       await Promise.all([loadTables(), loadDishes()]);
       listenRealtime();
+
+      if (tableNum || qs.get("shop")) {
+        switchTab("menu");
+      }
     }
 
     async function handleShopChange() {
