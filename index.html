@@ -193,7 +193,7 @@
 
         <button onclick="switchTab('location')"
           class="lift-btn w-full py-3 px-4 rounded-2xl bg-amber-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-          <span id="locBtnText">Manzil va ish vaqti</span>
+          <span id="locBtnText">Manzil va Google Maps xaritasi</span>
         </button>
 
         <button onclick="openQrModal()"
@@ -226,13 +226,11 @@
 
       <!-- 2. MENYU -->
       <section id="sec-menu" class="hidden px-4 py-4 space-y-4">
-        <!-- Qidiruv -->
         <div>
           <input id="searchDishInput" type="search" oninput="renderDishes()" placeholder="Taom yoki ichimlik qidiring..."
             class="surface-card w-full px-3.5 py-2.5 rounded-2xl border text-xs font-medium focus:outline-none focus:border-purple-600 shadow-2xs" />
         </div>
 
-        <!-- 2A: KATEGORIYALAR RO'YXATI -->
         <div id="categoriesOnlyView" class="space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-extrabold">Kategoriyalar</h2>
@@ -247,7 +245,6 @@
           </div>
         </div>
 
-        <!-- 2B: TANLANGAN BO'LIM TAOMLARI -->
         <div id="dishesOnlyView" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button onclick="backToCategories()"
@@ -343,21 +340,41 @@
         <p id="orderFeedback" class="text-xs font-bold text-emerald-500 text-center min-h-[18px]"></p>
       </section>
 
-      <!-- 4. MANZIL -->
-      <section id="sec-location" class="hidden px-4 py-4 space-y-3">
+      <!-- 4. MANZIL VA HAQIQIY GOOGLE MAPS XARITASI -->
+      <section id="sec-location" class="hidden px-4 py-4 space-y-3.5">
         <div class="soft-box border rounded-2xl p-4 space-y-2 shadow-xs">
-          <h2 class="text-sm font-extrabold text-purple-700 dark:text-purple-300">Manzil va ma’lumot</h2>
-          <p id="infoAddr" class="text-xs opacity-85">Manzil Super Admin / Admin orqali kiritiladi</p>
-          <p id="infoHours" class="text-xs opacity-85">Ish vaqti: 09:00 — 23:00</p>
-          <p id="infoWifi" class="text-xs opacity-85"></p>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold text-purple-700 dark:text-purple-300">Manzil va Google Maps xaritasi</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Jonli xarita</span>
+          </div>
+          <p id="infoAddr" class="text-xs font-semibold opacity-90">Toshkent shahri, Markaz</p>
+          <p id="infoHours" class="text-xs opacity-80">Ish vaqti: 09:00 — 23:00</p>
+          <p id="infoWifi" class="text-xs opacity-80"></p>
         </div>
+
+        <div class="surface-card border rounded-2xl overflow-hidden shadow-md">
+          <iframe id="gmapIframe"
+            src="https://maps.google.com/maps?q=Toshkent&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-64 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="p-3 flex items-center justify-between gap-2 border-t border-slate-200/60 dark:border-slate-700/60">
+            <span id="gmapQueryLabel" class="text-[11px] opacity-75 truncate">Xarita: Toshkent</span>
+            <a id="gmapExternalLink" href="https://maps.google.com/?q=Toshkent" target="_blank" rel="noopener"
+              class="lift-btn shrink-0 text-xs px-3 py-1.5 rounded-xl bg-purple-700 text-white font-bold">
+              Google Maps’da ochish ↗
+            </a>
+          </div>
+        </div>
+
         <button onclick="openCategoriesScreen()"
-          class="lift-btn w-full py-3 rounded-2xl bg-purple-700 text-white text-sm font-bold shadow-sm cursor-pointer">
+          class="lift-btn w-full py-3 rounded-2xl cta-pink text-white text-sm font-bold shadow-sm cursor-pointer">
           Menyuga o‘tish
         </button>
       </section>
 
-      <!-- 5. PROFIL -->
+      <!-- 5. PROFIL VA CHIROYLI SO'NGGI BUYURTMALAR -->
       <section id="sec-profile" class="hidden px-4 py-4 space-y-4">
         <div class="soft-box border rounded-2xl p-4 space-y-3 shadow-xs">
           <div class="flex items-center gap-3">
@@ -368,7 +385,7 @@
             </div>
             <div>
               <h2 class="text-sm font-extrabold">Mijoz profili</h2>
-              <p class="text-xs opacity-70">Aloqa ma’lumotlari va buyurtmalar tarixi</p>
+              <p class="text-xs opacity-70">Bir bosishda saqlanadigan ma’lumotlar</p>
             </div>
           </div>
 
@@ -379,18 +396,21 @@
               class="surface-card w-full px-3 py-2.5 rounded-xl border text-xs focus:outline-none focus:border-purple-600" />
             <input id="uAddr" type="text" placeholder="Yetkazish manzili"
               class="surface-card w-full px-3 py-2.5 rounded-xl border text-xs focus:outline-none focus:border-purple-600" />
-            <button onclick="saveUserProfile()"
-              class="lift-btn w-full py-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+            <button type="button" onclick="saveUserProfile()"
+              class="lift-btn w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold shadow-sm cursor-pointer">
               Saqlash
             </button>
           </div>
-          <p id="uSavedMsg" class="text-xs text-emerald-500 font-semibold min-h-[16px]"></p>
+          <p id="uSavedMsg" class="text-xs text-emerald-500 font-bold min-h-[16px]"></p>
         </div>
 
-        <div class="space-y-2">
-          <h3 class="text-sm font-extrabold">So‘nggi buyurtmalarim</h3>
-          <div id="userOrdersBox" class="space-y-2">
-            <div class="text-xs opacity-60 py-5 text-center surface-card border rounded-xl">Hozircha buyurtma berilmagan.</div>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">So‘nggi buyurtmalarim</h3>
+            <span id="userOrdersBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300">0 ta</span>
+          </div>
+          <div id="userOrdersBox" class="space-y-2.5">
+            <div class="text-xs opacity-60 py-5 text-center surface-card border rounded-2xl">Hozircha buyurtma berilmagan.</div>
           </div>
         </div>
       </section>
@@ -503,6 +523,18 @@
 
     function money(n) {
       return Number(n || 0).toLocaleString("uz-UZ") + " so‘m";
+    }
+
+    function updateGoogleMap(addressText, shopName) {
+      const cleanAddr = (addressText || "").trim();
+      const query = cleanAddr || (shopName ? `${shopName}, Toshkent` : "Toshkent");
+      const encoded = encodeURIComponent(query);
+      const iframe = document.getElementById("gmapIframe");
+      const extLink = document.getElementById("gmapExternalLink");
+      const qLabel = document.getElementById("gmapQueryLabel");
+      if (iframe) iframe.src = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      if (extLink) extLink.href = `https://maps.google.com/?q=${encoded}`;
+      if (qLabel) qLabel.textContent = "Xarita: " + query;
     }
 
     function initTheme() {
@@ -643,12 +675,13 @@
         document.getElementById("telText").textContent = meta.phone;
         document.getElementById("telAction").href = "tel:" + meta.phone.replace(/[^+\d]/g, "");
       }
-      if (meta.address) {
-        document.getElementById("locBtnText").textContent = meta.address;
-        document.getElementById("infoAddr").textContent = "Manzil: " + meta.address;
-      }
+
+      const addrText = (meta.address || "").trim();
+      document.getElementById("locBtnText").textContent = addrText ? ("Manzil: " + addrText) : "Manzil va Google Maps xaritasi";
+      document.getElementById("infoAddr").textContent = "Manzil: " + (addrText || "Toshkent shahri (Admin orqali manzilni kiriting)");
       document.getElementById("infoHours").textContent = meta.hours || "Ish vaqti: 09:00 — 23:00";
       document.getElementById("infoWifi").textContent = shop.wifi ? ("Wi-Fi: " + shop.wifi) : "";
+      updateGoogleMap(addrText, shop.name);
 
       if (meta.instagram) document.getElementById("socIg").href = meta.instagram;
       if (meta.telegram) document.getElementById("socTg").href = meta.telegram;
@@ -689,7 +722,10 @@
       document.getElementById("inpName").value = p.name;
       document.getElementById("inpPhone").value = p.phone;
       document.getElementById("inpAddr").value = p.address;
-      document.getElementById("uSavedMsg").textContent = "Ma’lumotlar saqlandi!";
+      const msg = document.getElementById("uSavedMsg");
+      msg.textContent = "✓ Saqlandi!";
+      clearTimeout(window._profMsgTimer);
+      window._profMsgTimer = setTimeout(() => { msg.textContent = ""; }, 2500);
     }
 
     function pushOrderHistory(item) {
@@ -702,27 +738,53 @@
 
     function drawUserOrders() {
       const box = document.getElementById("userOrdersBox");
+      const badge = document.getElementById("userOrdersBadge");
       let arr = [];
       try {
         arr = JSON.parse(localStorage.getItem("natija_order_hist") || "[]");
       } catch {}
 
+      if (badge) badge.textContent = arr.length + " ta";
+
       if (arr.length === 0) {
-        box.innerHTML = `<div class="text-xs opacity-60 py-5 text-center surface-card border rounded-xl">Hozircha buyurtma berilmagan.</div>`;
+        box.innerHTML = `<div class="text-xs opacity-60 py-5 text-center surface-card border rounded-2xl">Hozircha buyurtma berilmagan.</div>`;
         return;
       }
 
-      box.innerHTML = arr.map((o) => `
-        <div class="surface-card border p-3 rounded-xl text-xs space-y-1">
-          <div class="flex items-center justify-between font-bold">
-            <span>${esc(o.shop_name || o.shop_slug)}</span>
-            <span class="text-purple-600 dark:text-purple-300">${money(o.total)}</span>
+      box.innerHTML = arr.map((o, idx) => {
+        const items = Array.isArray(o.items) ? o.items : [];
+        const itemsSummary = items.map((it) => `${esc(it.name)} × ${esc(it.qty)}`).join(", ");
+        const shortId = String(o.id || "").slice(-5).toUpperCase() || ("0" + (arr.length - idx));
+        return `
+          <div class="lift-card surface-card border rounded-2xl p-3.5 shadow-xs space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold">${esc(o.shop_name || o.shop_slug)}</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold">#${esc(shortId)}</span>
+                </div>
+                <div class="text-[11px] opacity-70 mt-0.5">
+                  ${o.order_type === "delivery" ? ("🛵 Yetkazish: " + esc(o.customer_address || "Manzil")) : ("🍽 Stol № " + esc(o.table_number || "—"))} • ${esc(o.pay_method || "Naqd")}
+                </div>
+              </div>
+              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">
+                Yuborildi
+              </span>
+            </div>
+
+            ${itemsSummary ? `
+              <div class="text-xs opacity-85 bg-purple-500/5 dark:bg-slate-900/60 px-3 py-2 rounded-xl border border-purple-500/10">
+                ${itemsSummary}
+              </div>
+            ` : ""}
+
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-[11px] opacity-60">${esc(o.timeLabel || "Yaqinda")}</span>
+              <span class="text-sm font-extrabold text-purple-600 dark:text-purple-300">${money(o.total)}</span>
+            </div>
           </div>
-          <div class="opacity-70">
-            ${o.order_type === "delivery" ? ("Yetkazish: " + esc(o.customer_address)) : ("Stol № " + esc(o.table_number || "—"))} • ${esc(o.pay_method || "Naqd")}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function initMenuApp() {
@@ -1017,6 +1079,7 @@
 
       const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
       const shopName = document.getElementById("restName").textContent;
+      const nowTime = new Date().toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" });
 
       const payload = {
         id: "ord_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -1042,7 +1105,7 @@
         return;
       }
 
-      pushOrderHistory({ ...payload, shop_name: shopName, pay_method: payMethod });
+      pushOrderHistory({ ...payload, shop_name: shopName, pay_method: payMethod, timeLabel: "Bugun • " + nowTime });
       basket = [];
       updateBasketBadges();
       renderDishes();
