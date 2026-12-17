@@ -16,54 +16,50 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.18), transparent 42%),
-        linear-gradient(180deg, #ede9fe 0%, #f5f3ff 45%, #eef2ff 100%);
+        radial-gradient(circle at 12% 12%, rgba(124, 58, 237, 0.20), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(236, 72, 153, 0.16), transparent 45%),
+        linear-gradient(180deg, #f5f3ff 0%, #faf5ff 50%, #eef2ff 100%);
       color: #0f172a;
       transition: background 0.35s ease, color 0.35s ease;
     }
     body.dark-mode {
       background:
-        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(219, 39, 119, 0.20), transparent 45%),
-        linear-gradient(180deg, #09090b 0%, #111827 50%, #0f172a 100%);
+        radial-gradient(circle at 18% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(219, 39, 119, 0.20), transparent 45%),
+        linear-gradient(180deg, #09090b 0%, #111827 55%, #0f172a 100%);
       color: #f8fafc;
     }
     .app-shell {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(18px);
       transition: background 0.35s ease, border-color 0.35s ease;
     }
     body.dark-mode .app-shell {
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       border-color: rgba(148, 163, 184, 0.14);
     }
     .hero-banner {
-      background: linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
+      background: linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 55%, var(--brand-3) 100%);
     }
     .lift-card {
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .lift-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px -10px rgba(109, 40, 217, 0.28);
-    }
-    .lift-card:active {
-      transform: translateY(0px) scale(0.985);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(109, 40, 217, 0.26);
     }
     .lift-btn {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
     }
     .lift-btn:hover {
-      transform: translateY(-2.5px);
-      box-shadow: 0 12px 24px -8px rgba(126, 34, 206, 0.42);
-      filter: brightness(1.04);
+      transform: translateY(-2px);
+      filter: brightness(1.03);
     }
     .lift-btn:active {
-      transform: translateY(0px) scale(0.97);
+      transform: scale(0.97);
     }
     .cta-pink {
-      background: linear-gradient(90deg, #be185d 0%, #db2777 50%, #ec4899 100%);
+      background: linear-gradient(90deg, #be185d 0%, #db2777 52%, #ec4899 100%);
     }
     .cta-ig {
       background: linear-gradient(90deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
@@ -78,11 +74,11 @@
       color: #f1f5f9;
     }
     .soft-box {
-      background: rgba(245, 243, 255, 0.9);
+      background: rgba(245, 243, 255, 0.92);
       border-color: #ede9fe;
     }
     body.dark-mode .soft-box {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.88);
       border-color: rgba(139, 92, 246, 0.25);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -90,15 +86,13 @@
   </style>
   <style id="dynamicCustomStyle"></style>
 </head>
-<body class="min-h-screen pb-24">
+<body class="min-h-screen pb-28">
 
-  <!-- AGAR SUPER ADMINDAN TO'LIQ MAXSUS HTML MENYU YOZILGAN BO'LSA -->
   <div id="customFullPageContainer" class="hidden min-h-screen"></div>
 
-  <!-- UMUMIY PREMIUM MENYU -->
   <div id="standardMenuApp" class="app-shell max-w-md mx-auto min-h-screen shadow-2xl relative flex flex-col justify-between border-x border-purple-100/80">
     <div>
-      <!-- YUQORI HEADER -->
+      <!-- HEADER -->
       <header class="hero-banner text-white px-4 pt-4 pb-5 rounded-b-[32px] shadow-xl">
         <div class="flex items-center justify-between gap-1.5 mb-4">
           <button onclick="switchTab('home')"
@@ -117,7 +111,7 @@
           <div class="flex items-center gap-1.5">
             <button onclick="openQrModal()"
               class="lift-btn w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur flex items-center justify-center cursor-pointer"
-              title="QR-kodni ko‘rsatish">
+              title="QR-kod">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
               </svg>
@@ -125,7 +119,7 @@
 
             <button onclick="toggleDarkMode()" id="themeToggleBtn"
               class="lift-btn w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur flex items-center justify-center cursor-pointer"
-              title="Tungi / Kunduzgi rejim">
+              title="Rejim">
               🌙
             </button>
 
@@ -142,14 +136,17 @@
               <span id="brandCircle">MENU</span>
             </div>
             <div class="min-w-0">
-              <h1 id="restName" class="text-lg font-extrabold tracking-tight leading-snug truncate">Yuklanmoqda...</h1>
-              <p id="restTagline" class="text-xs text-purple-100 truncate mt-0.5">Natija IT • Umumiy restoran menyusi</p>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20">Natija IT Pro</span>
+              </div>
+              <h1 id="restName" class="text-lg font-extrabold tracking-tight leading-snug truncate mt-0.5">Yuklanmoqda...</h1>
+              <p id="restTagline" class="text-xs text-purple-100 truncate">Tezkor menyu va onlayn buyurtma</p>
             </div>
           </div>
 
           <button onclick="copyLink()"
             class="lift-btn w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 cursor-pointer"
-            title="Havolani nusxalash">
+            title="Ulashish">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/>
             </svg>
@@ -162,7 +159,7 @@
         </div>
       </header>
 
-      <!-- UMUMIY RESTORAN VA STOL TANLASH -->
+      <!-- RESTORAN VA STOL TANLASH -->
       <div class="px-4 pt-3">
         <div class="soft-box border rounded-2xl p-3 grid grid-cols-2 gap-2.5 shadow-xs">
           <div>
@@ -182,7 +179,7 @@
         </div>
       </div>
 
-      <!-- 1. ASOSIY SAHIFA -->
+      <!-- 1. ASOSIY -->
       <section id="sec-home" class="px-4 py-4 space-y-2.5">
         <button onclick="openCategoriesScreen()"
           class="lift-btn w-full py-3.5 px-4 rounded-2xl cta-pink text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer">
@@ -227,9 +224,15 @@
         </div>
       </section>
 
-      <!-- 2. MENYU (1-BOSQICH: FAQAT KATEGORIYALAR, 2-BOSQICH: BOSILGANDA TAOMLAR) -->
+      <!-- 2. MENYU -->
       <section id="sec-menu" class="hidden px-4 py-4 space-y-4">
-        <!-- 2A: KATEGORIYALAR RO'YXATI (2-RASMDAGIDEK TOZA KO'RINISH) -->
+        <!-- Qidiruv -->
+        <div>
+          <input id="searchDishInput" type="search" oninput="renderDishes()" placeholder="Taom yoki ichimlik qidiring..."
+            class="surface-card w-full px-3.5 py-2.5 rounded-2xl border text-xs font-medium focus:outline-none focus:border-purple-600 shadow-2xs" />
+        </div>
+
+        <!-- 2A: KATEGORIYALAR RO'YXATI -->
         <div id="categoriesOnlyView" class="space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-extrabold">Kategoriyalar</h2>
@@ -244,7 +247,7 @@
           </div>
         </div>
 
-        <!-- 2B: TANLANGAN KATEGORIYA TAOMLARI -->
+        <!-- 2B: TANLANGAN BO'LIM TAOMLARI -->
         <div id="dishesOnlyView" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button onclick="backToCategories()"
@@ -256,7 +259,6 @@
             <span id="dishTotalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300">0 ta</span>
           </div>
 
-          <!-- Tezkor kategoriya tablari -->
           <div id="catPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
           <h3 id="activeCatTitle" class="text-base font-extrabold">Barcha taomlar</h3>
@@ -394,12 +396,22 @@
       </section>
     </div>
 
-    <!-- FOOTER -->
     <footer class="px-4 py-3 text-center text-xs opacity-60">
       Tayyorlandi: <span class="font-bold text-purple-600 dark:text-purple-400">Natija IT</span>
     </footer>
 
-    <!-- PASTKI 5 TALIK PANEL -->
+    <!-- TEZKOR SAVAT BANDI -->
+    <div id="quickCartBar" onclick="switchTab('cart')"
+      class="hidden fixed bottom-14 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm z-30 cta-pink text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center justify-between cursor-pointer lift-btn">
+      <div class="text-xs font-extrabold">
+        Savatda: <span id="quickCartCount">0</span> ta
+      </div>
+      <div class="text-xs font-extrabold bg-white/20 px-2.5 py-1 rounded-xl">
+        <span id="quickCartTotal">0 so‘m</span> • Savat ›
+      </div>
+    </div>
+
+    <!-- PASTKI PANEL -->
     <nav class="app-shell fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md border-t border-purple-100 dark:border-slate-800 px-2 py-2 flex items-center justify-around z-30 shadow-lg">
       <button onclick="switchTab('home')" id="navBtn-home"
         class="lift-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-purple-600 cursor-pointer">
@@ -444,7 +456,7 @@
     </nav>
   </div>
 
-  <!-- QR-KOD MODALI -->
+  <!-- QR MODALI -->
   <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="surface-card border w-full max-w-xs rounded-3xl p-5 text-center space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -471,7 +483,6 @@
     let shopSlug = qs.get("shop") || "";
     let tableNum = qs.get("table") || "";
     let selectedCat = "Barchasi";
-    let menuViewMode = "categories"; // "categories" yoki "dishes"
     let menuDishes = [];
     let basket = [];
     let orderKind = "table";
@@ -552,18 +563,14 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // MENYU BO'LIMIGA KIRGANDA FAQAT KATEGORIYALAR KO'RINADI (2-RASMDAGIDEK)
     function openCategoriesScreen() {
-      menuViewMode = "categories";
       document.getElementById("categoriesOnlyView").classList.remove("hidden");
       document.getElementById("dishesOnlyView").classList.add("hidden");
       switchTab("menu");
     }
 
-    // KATEGORIYA YOKI "BARCHA TAOMLAR" BOSILGANDA O'SHA TAOMLAR OCHILADI
     function openCategoryDishes(cat) {
       selectedCat = cat;
-      menuViewMode = "dishes";
       document.getElementById("activeCatTitle").textContent = cat;
       document.getElementById("categoriesOnlyView").classList.add("hidden");
       document.getElementById("dishesOnlyView").classList.remove("hidden");
@@ -573,7 +580,6 @@
     }
 
     function backToCategories() {
-      menuViewMode = "categories";
       document.getElementById("categoriesOnlyView").classList.remove("hidden");
       document.getElementById("dishesOnlyView").classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -588,9 +594,7 @@
     function parseMeta(raw) {
       if (!raw) return {};
       const str = String(raw).trim();
-      if (str.startsWith("<")) {
-        return { fullHtml: str };
-      }
+      if (str.startsWith("<")) return { fullHtml: str };
       try {
         const d = JSON.parse(str);
         return typeof d === "object" && d !== null ? d : {};
@@ -744,7 +748,6 @@
       await Promise.all([loadTables(), loadDishes()]);
       listenRealtime();
 
-      // QR-kod skanerlanganda to'g'ridan-to'g'ri Kategoriyalar ekraniga ochiladi
       if (tableNum || qs.get("shop")) {
         openCategoriesScreen();
       }
@@ -832,14 +835,24 @@
 
     function renderDishes() {
       const box = document.getElementById("dishCards");
-      const list = selectedCat === "Barchasi"
+      const q = (document.getElementById("searchDishInput")?.value || "").trim().toLowerCase();
+
+      let list = selectedCat === "Barchasi"
         ? menuDishes
         : menuDishes.filter((d) => (d.category || "Taomlar") === selectedCat);
+
+      if (q) {
+        list = menuDishes.filter((d) =>
+          String(d.name || "").toLowerCase().includes(q) ||
+          String(d.description || "").toLowerCase().includes(q) ||
+          String(d.category || "").toLowerCase().includes(q)
+        );
+      }
 
       document.getElementById("dishTotalBadge").textContent = list.length + " ta";
 
       if (list.length === 0) {
-        box.innerHTML = `<div class="text-xs opacity-60 py-8 text-center surface-card border rounded-2xl">Bu bo‘limda hozircha taomlar yo‘q.</div>`;
+        box.innerHTML = `<div class="text-xs opacity-60 py-8 text-center surface-card border rounded-2xl">Taomlar topilmadi.</div>`;
         return;
       }
 
@@ -849,9 +862,9 @@
         return `
           <div class="lift-card surface-card border ${qty > 0 ? "border-purple-500" : ""} rounded-2xl overflow-hidden shadow-xs">
             ${imgUrl ? `
-              <div class="relative w-full h-44 bg-purple-950/10 overflow-hidden">
+              <div class="relative w-full h-44 bg-purple-950/10 overflow-hidden" id="imgWrap_${esc(d.id)}">
                 <img src="${esc(imgUrl)}" alt="${esc(d.name)}" class="w-full h-full object-cover"
-                  onerror="this.parentElement.style.display='none'" />
+                  onerror="document.getElementById('imgWrap_${esc(d.id)}').remove()" />
               </div>
             ` : ""}
             <div class="p-3.5 space-y-2">
@@ -902,8 +915,20 @@
 
     function updateBasketBadges() {
       const n = basket.reduce((s, i) => s + i.qty, 0);
+      const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
       document.getElementById("topCartQty").textContent = n;
       document.getElementById("bottomCartQty").textContent = n;
+
+      const qBar = document.getElementById("quickCartBar");
+      if (qBar) {
+        if (n > 0) {
+          document.getElementById("quickCartCount").textContent = n;
+          document.getElementById("quickCartTotal").textContent = money(total);
+          qBar.classList.remove("hidden");
+        } else {
+          qBar.classList.add("hidden");
+        }
+      }
     }
 
     function renderBasketSheet() {
