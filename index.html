@@ -9,7 +9,6 @@
   <style>
     :root {
       --accent: #f59e0b;
-      --accent-dark: #d97706;
     }
     html, body {
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -39,16 +38,33 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mobil rejimda haqiqiy app ko'rinishi */
+    @media (max-width: 767px) {
+      body { padding-bottom: 78px; }
+      .desktop-only { display: none !important; }
+      .hero-box { height: 220px !important; border-radius: 20px !important; }
+      .hero-content { padding: 16px !important; }
+      .hero-title { font-size: 20px !important; }
+      .dish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+      .dish-img-wrap { aspect-ratio: 1 / 1 !important; border-radius: 14px !important; }
+      .dish-plus { width: 34px !important; height: 34px !important; font-size: 18px !important; bottom: 8px !important; right: 8px !important; }
+      .dish-price { font-size: 13px !important; }
+      .dish-name { font-size: 12px !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen">
 
   <!-- TOP NAVBAR -->
   <header class="sticky top-0 z-40 panel border-b backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-6 min-w-0">
-        <button onclick="showPage('home')" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
-          <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm" id="logoMark">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-5 min-w-0">
+        <button onclick="showPage('home')" class="flex items-center gap-2 shrink-0 cursor-pointer">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs sm:text-sm" id="logoMark">
             NI
           </div>
           <span class="font-extrabold text-sm tracking-tight hidden sm:inline" id="brandTitle">NATIJA IT</span>
@@ -62,36 +78,36 @@
         </nav>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <button onclick="openOrderTypeModal()"
-          class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition">
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition">
           <span>📍</span>
           <span id="orderTypeLabel">Buyurtma turi</span>
         </button>
 
         <button onclick="openSearchModal()" title="Qidiruv"
-          class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer">
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-sm">
           🔍
         </button>
 
         <button onclick="openCartDrawer()" title="Savat"
-          class="relative w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer">
+          class="desktop-only relative w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer">
           🛒
-          <span id="cartBadge" class="hidden -top-0.5 -right-0.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black flex items-center justify-center">0</span>
+          <span id="cartBadgeDesktop" class="hidden -top-0.5 -right-0.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black flex items-center justify-center">0</span>
         </button>
 
         <button onclick="requestBill()" title="Schyot so‘rash"
-          class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">
+          class="hidden md:inline-flex px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">
           🧾 Schyot
         </button>
 
         <button onclick="openAuthModal()" title="Kirish / Profil"
-          class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer">
+          class="desktop-only w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer">
           👤
         </button>
 
         <button onclick="toggleTheme()" title="Kun/Tun"
-          class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer" id="themeBtn">
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer text-sm" id="themeBtn">
           ☀️
         </button>
       </div>
@@ -100,36 +116,36 @@
 
   <!-- RESTORAN & STOL TANLASH BAR -->
   <div class="border-b border-white/10 bg-black/20">
-    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 flex-wrap">
-        <select id="shopSelect" onchange="changeShop()" class="panel border rounded-lg px-2.5 py-1 text-xs font-semibold">
-          <option value="">Restoran yuklanmoqda...</option>
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-xs overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="shopSelect" onchange="changeShop()" class="panel border rounded-lg px-2 py-1 text-[11px] sm:text-xs font-semibold">
+          <option value="">Restoran...</option>
         </select>
-        <select id="tableSelect" onchange="changeTable()" class="panel border rounded-lg px-2.5 py-1 text-xs font-semibold">
-          <option value="">Stol tanlanmagan</option>
+        <select id="tableSelect" onchange="changeTable()" class="panel border rounded-lg px-2 py-1 text-[11px] sm:text-xs font-semibold">
+          <option value="">Stol yo‘q</option>
         </select>
       </div>
-      <div id="statusToast" class="text-emerald-400 font-semibold"></div>
+      <div id="statusToast" class="text-emerald-400 font-semibold whitespace-nowrap"></div>
     </div>
   </div>
 
   <!-- PAGE 1: HOME -->
-  <main id="page-home" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
+  <main id="page-home" class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-6 sm:space-y-8">
     <!-- Hero Banner -->
-    <section class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl h-[340px] sm:h-[440px]">
+    <section class="hero-box relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl h-[340px] sm:h-[440px]">
       <img id="heroImg"
         src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80"
         alt="Restoran interyeri"
         class="w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 sm:p-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Onlayn menyu & buyurtma</span>
-        <h1 id="heroTitle" class="text-2xl sm:text-4xl font-black text-white mt-1">Restoran Menyusi</h1>
-        <p id="heroDesc" class="text-sm text-gray-200 mt-1 max-w-xl">Sevimli taomlaringizni tanlang — stolga yoki uyga tezkor yetkazamiz.</p>
-        <div class="flex flex-wrap gap-3 mt-4">
-          <button onclick="showPage('menu')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm cursor-pointer">
+      <div class="hero-content absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-6 sm:p-10">
+        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-400">Onlayn menyu & buyurtma</span>
+        <h1 id="heroTitle" class="hero-title text-2xl sm:text-4xl font-black text-white mt-0.5">Restoran Menyusi</h1>
+        <p id="heroDesc" class="text-xs sm:text-sm text-gray-200 mt-1 max-w-xl line-clamp-2">Sevimli taomlaringizni tanlang — stolga yoki uyga tezkor yetkazamiz.</p>
+        <div class="flex flex-wrap gap-2 mt-3 sm:mt-4">
+          <button onclick="showPage('menu')" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer">
             Menyuni ochish
           </button>
-          <button onclick="requestBill()" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm cursor-pointer">
+          <button onclick="requestBill()" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm cursor-pointer">
             🧾 Schyot so‘rash
           </button>
         </div>
@@ -140,55 +156,72 @@
     <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-white/10" id="homeCatStrip"></section>
 
     <!-- Popular Dishes -->
-    <section id="popularSec" class="space-y-4">
+    <section id="popularSec" class="space-y-3 sm:space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-2xl sm:text-3xl font-extrabold">Bugun ommabop</h2>
-        <button onclick="showPage('menu')" class="text-sm font-bold text-amber-400 hover:underline cursor-pointer">Barchasi ›</button>
+        <h2 class="text-lg sm:text-3xl font-extrabold">Bugun ommabop</h2>
+        <button onclick="showPage('menu')" class="text-xs sm:text-sm font-bold text-amber-400 hover:underline cursor-pointer">Barchasi ›</button>
       </div>
-      <div id="popularGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="popularGrid" class="dish-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- About & Map -->
-    <section id="aboutSec" class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4">
-      <div class="panel border rounded-2xl p-6 space-y-3">
-        <h3 class="text-lg font-extrabold">Biz haqimizda</h3>
-        <p id="aboutText" class="text-sm opacity-80">Mazali taomlar, shinam muhit va tezkor xizmat.</p>
-        <div id="aboutMeta" class="text-xs opacity-70 space-y-1 pt-2"></div>
+    <section id="aboutSec" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 pt-2">
+      <div class="panel border rounded-2xl p-4 sm:p-6 space-y-2">
+        <h3 class="text-base sm:text-lg font-extrabold">Biz haqimizda</h3>
+        <p id="aboutText" class="text-xs sm:text-sm opacity-80">Mazali taomlar, shinam muhit va tezkor xizmat.</p>
+        <div id="aboutMeta" class="text-xs opacity-70 space-y-1 pt-1"></div>
       </div>
       <div id="mapSec" class="panel border rounded-2xl overflow-hidden">
         <iframe id="mapFrame" src="https://maps.google.com/maps?q=Toshkent&t=&z=14&ie=UTF8&iwloc=&output=embed"
-          class="w-full h-60 border-0" loading="lazy"></iframe>
+          class="w-full h-52 sm:h-60 border-0" loading="lazy"></iframe>
       </div>
     </section>
   </main>
 
-  <!-- PAGE 2: MENU (Sidebar + 3-col Grid) -->
-  <main id="page-menu" class="hidden max-w-7xl mx-auto px-4 py-6">
+  <!-- PAGE 2: MENU -->
+  <main id="page-menu" class="hidden max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
     <div class="text-xs opacity-60 mb-3">
       <button onclick="showPage('home')" class="hover:underline cursor-pointer">Bosh sahifa</button> › <span>Menyu</span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-      <!-- Left Sidebar Categories -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start">
       <aside class="md:col-span-3 space-y-1 md:sticky md:top-20">
-        <h2 class="text-2xl font-black mb-3">Menyu</h2>
+        <h2 class="text-lg sm:text-2xl font-black mb-2 sm:mb-3">Menyu</h2>
         <div id="menuSidebar" class="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-2 md:pb-0"></div>
       </aside>
 
-      <!-- Right Dishes Grid -->
-      <section class="md:col-span-9 space-y-5">
+      <section class="md:col-span-9 space-y-4">
         <div class="flex items-center justify-between gap-3">
-          <h3 id="menuActiveTitle" class="text-2xl sm:text-3xl font-extrabold">Barchasi</h3>
+          <h3 id="menuActiveTitle" class="text-lg sm:text-3xl font-extrabold">Barchasi</h3>
           <span id="menuCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/15 text-amber-400">0 ta</span>
         </div>
-        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-7"></div>
+        <div id="menuGrid" class="dish-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-7"></div>
       </section>
     </div>
   </main>
 
+  <!-- MOBILE BOTTOM APP BAR -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 panel border-t px-2 py-1.5 flex items-center justify-around shadow-2xl">
+    <button onclick="showPage('home')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold py-1 px-2 cursor-pointer">
+      <span>🏠</span><span>Asosiy</span>
+    </button>
+    <button onclick="showPage('menu')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold py-1 px-2 cursor-pointer">
+      <span>🍽</span><span>Menyu</span>
+    </button>
+    <button onclick="openCartDrawer()" class="relative flex flex-col items-center gap-0.5 text-[10px] font-bold py-1 px-3 rounded-xl bg-amber-400 text-slate-950 cursor-pointer">
+      <span>🛒</span><span>Savat (<span id="cartBadgeMobile">0</span>)</span>
+    </button>
+    <button onclick="requestBill()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold py-1 px-2 text-rose-300 cursor-pointer">
+      <span>🧾</span><span>Schyot</span>
+    </button>
+    <button onclick="openAuthModal()" class="flex flex-col items-center gap-0.5 text-[10px] font-bold py-1 px-2 cursor-pointer">
+      <span>👤</span><span>Profil</span>
+    </button>
+  </nav>
+
   <!-- SEARCH MODAL -->
-  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 p-4 flex justify-center items-start pt-12">
-    <div class="panel border w-full max-w-3xl rounded-3xl p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 p-3 sm:p-4 flex justify-center items-start pt-10">
+    <div class="panel border w-full max-w-3xl rounded-3xl p-4 sm:p-5 space-y-4 max-h-[84vh] overflow-y-auto">
       <div class="flex items-center gap-2">
         <input id="searchInput" type="search" oninput="renderSearchResults()" placeholder="Taom, ichimlik yoki kategoriya..."
           class="flex-1 px-4 py-3 rounded-2xl bg-black/30 border border-white/15 text-sm focus:outline-none focus:border-amber-400" />
@@ -300,7 +333,7 @@
     function openOrderTypeModal() { document.getElementById("orderTypeModal").classList.remove("hidden"); }
     function setOrderMode(mode) {
       orderMode = mode;
-      document.getElementById("orderTypeLabel").textContent = mode === "delivery" ? "Yetkazish" : (tableNum ? `Stol № ${tableNum}` : "Stolga buyurtma");
+      document.getElementById("orderTypeLabel").textContent = mode === "delivery" ? "Yetkazish" : (tableNum ? `Stol № ${tableNum}` : "Stol");
       document.getElementById("deliveryFields").classList.toggle("hidden", mode !== "delivery");
       document.getElementById("orderTypeModal").classList.add("hidden");
     }
@@ -357,9 +390,10 @@
 
     function updateCartBadge() {
       const qty = cart.reduce((s, x) => s + x.qty, 0);
-      const badge = document.getElementById("cartBadge");
-      badge.textContent = qty;
-      badge.classList.toggle("hidden", qty === 0);
+      const desk = document.getElementById("cartBadgeDesktop");
+      desk.textContent = qty;
+      desk.classList.toggle("hidden", qty === 0);
+      document.getElementById("cartBadgeMobile").textContent = qty;
     }
 
     function renderCart() {
@@ -387,21 +421,20 @@
 
     function dishCardHtml(d) {
       return `
-        <article class="group space-y-2.5">
-          <div class="relative aspect-[4/3] rounded-2xl overflow-hidden card-surface border">
+        <article class="group space-y-2">
+          <div class="dish-img-wrap relative aspect-[4/3] rounded-2xl overflow-hidden card-surface border">
             ${d.image
               ? `<img src="${esc(d.image)}" alt="${esc(d.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'" />`
               : `<div class="w-full h-full flex items-center justify-center text-xs opacity-50">Rasm yo‘q</div>`
             }
             <button onclick="addToCart('${esc(d.id)}')"
-              class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-black/75 hover:bg-amber-400 text-white hover:text-slate-950 font-black text-xl flex items-center justify-center shadow-lg cursor-pointer transition">
+              class="dish-plus absolute bottom-3 right-3 w-10 h-10 rounded-full bg-black/75 hover:bg-amber-400 text-white hover:text-slate-950 font-black text-xl flex items-center justify-center shadow-lg cursor-pointer transition">
               +
             </button>
           </div>
           <div>
-            <div class="text-base font-extrabold">${money(d.price)}</div>
-            <div class="text-sm font-semibold opacity-90">${esc(d.name)}</div>
-            ${d.description ? `<div class="text-xs opacity-60 line-clamp-1">${esc(d.description)}</div>` : ""}
+            <div class="dish-price text-base font-extrabold">${money(d.price)}</div>
+            <div class="dish-name text-sm font-semibold opacity-90 truncate">${esc(d.name)}</div>
           </div>
         </article>
       `;
@@ -409,8 +442,6 @@
 
     function renderMenus() {
       const cats = [...new Set(dishes.map((d) => d.category || "Taomlar"))];
-
-      // Home strip
       document.getElementById("homeCatStrip").innerHTML = ["Barchasi", ...cats].map((c) => `
         <button onclick="selectCategory('${esc(c)}'); showPage('menu')"
           class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer ${c === activeCategory ? "bg-amber-400 text-slate-950" : "hover:bg-white/10 opacity-80"}">
@@ -418,10 +449,8 @@
         </button>
       `).join("");
 
-      // Popular
       document.getElementById("popularGrid").innerHTML = dishes.slice(0, 6).map(dishCardHtml).join("") || `<div class="opacity-60 text-sm">Taomlar hali qo‘shilmagan.</div>`;
 
-      // Sidebar
       document.getElementById("menuSidebar").innerHTML = ["Barchasi", ...cats].map((c) => `
         <button onclick="selectCategory('${esc(c)}')"
           class="px-4 py-2.5 rounded-xl text-left text-sm font-bold shrink-0 cursor-pointer transition ${c === activeCategory ? "bg-amber-400 text-slate-950" : "hover:bg-white/10 opacity-80"}">
@@ -568,7 +597,7 @@
     async function loadTables() {
       const { data } = await db.from("tables").select("*").eq("shop_slug", shopSlug);
       const rows = data || [];
-      document.getElementById("tableSelect").innerHTML = `<option value="">Stol tanlanmagan</option>` +
+      document.getElementById("tableSelect").innerHTML = `<option value="">Stol yo‘q</option>` +
         rows.map((t) => `<option value="${esc(t.table_number)}" ${String(t.table_number) === String(tableNum) ? "selected" : ""}>${esc(t.label)} (№ ${esc(t.table_number)})</option>`).join("");
     }
 
