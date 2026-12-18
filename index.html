@@ -754,17 +754,17 @@
       box.innerHTML = arr.map((o, idx) => {
         const items = Array.isArray(o.items) ? o.items : [];
         const itemsSummary = items.map((it) => `${esc(it.name)} × ${esc(it.qty)}`).join(", ");
-        const shortId = String(o.id || "").slice(-5).toUpperCase() || ("0" + (arr.length - idx));
+        const cleanNum = String(arr.length - idx).padStart(3, "0");
         return `
           <div class="lift-card surface-card border rounded-2xl p-3.5 shadow-xs space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-extrabold">${esc(o.shop_name || o.shop_slug)}</span>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold">#${esc(shortId)}</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold">#${cleanNum}</span>
                 </div>
                 <div class="text-[11px] opacity-70 mt-0.5">
-                  ${o.order_type === "delivery" ? ("🛵 Yetkazish: " + esc(o.customer_address || "Manzil")) : ("🍽 Stol № " + esc(o.table_number || "—"))} • ${esc(o.pay_method || "Naqd")}
+                  ${o.order_type === "delivery" ? ("Yetkazish: " + esc(o.customer_address || "Manzil")) : ("Stol № " + esc(o.table_number || "—"))} • ${esc(o.pay_method || "Naqd")}
                 </div>
               </div>
               <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">
