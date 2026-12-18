@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natija IT — Restoran Menyusi</title>
+  <title>Natija IT — Foodee Restoran Menyusi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -21,7 +21,7 @@
         linear-gradient(180deg, #09090b 0%, #111827 55%, #0f172a 100%);
       color: #f8fafc;
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 88px;
     }
     body.light-mode {
       background:
@@ -30,11 +30,11 @@
       color: #0f172a;
     }
     .app-shell {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.97);
       border-color: rgba(148, 163, 184, 0.16);
     }
     body.light-mode .app-shell {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       border-color: rgba(139, 92, 246, 0.18);
     }
     .hero-banner {
@@ -49,7 +49,7 @@
       border-color: #e5e7eb;
     }
     .soft-box {
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(30, 41, 59, 0.92);
       border-color: rgba(139, 92, 246, 0.28);
     }
     body.light-mode .soft-box {
@@ -68,10 +68,9 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- FAQAT MOBIL ILOVA KONTEYNERI -->
   <div class="app-shell max-w-md mx-auto min-h-screen shadow-2xl border-x flex flex-col justify-between relative">
     <div>
-      <!-- HEADER -->
+      <!-- HEADER (Foodee uslubi) -->
       <header class="hero-banner text-white px-4 pt-4 pb-5 rounded-b-[32px] shadow-xl">
         <div class="flex items-center justify-between gap-1.5 mb-4">
           <button onclick="switchTab('home')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer" title="Asosiy">☰</button>
@@ -91,12 +90,12 @@
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-14 h-14 rounded-full bg-white text-purple-900 border-2 border-purple-200 flex items-center justify-center font-extrabold text-[11px] shrink-0">
-              <span id="brandCircle">MENU</span>
+              <span id="brandCircle">FOODEE</span>
             </div>
             <div class="min-w-0">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20">Natija IT App</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20">Natija IT • Foodee</span>
               <h1 id="restName" class="text-lg font-extrabold truncate mt-0.5">Yuklanmoqda...</h1>
-              <p id="restTagline" class="text-xs text-purple-100 truncate">Tezkor menyu va buyurtma</p>
+              <p id="restTagline" class="text-xs text-purple-100 truncate">Tezkor menyu va onlayn buyurtma</p>
             </div>
           </div>
           <button onclick="copyLink()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 cursor-pointer" title="Ulashish">⤴</button>
@@ -132,18 +131,17 @@
           Menyu | Buyurtma
         </button>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="openDeliveryMapModal()" class="py-3 px-3 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-xs cursor-pointer">
-            🛵 Yetkazib berish
-          </button>
-          <button onclick="openBranchPicker()" class="py-3 px-3 rounded-2xl bg-indigo-600 text-white font-bold text-xs cursor-pointer">
-            🏢 Filiallar / Xarita
-          </button>
-        </div>
-
         <a id="telAction" href="tel:+998785555500" class="w-full py-3 px-4 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold text-sm flex items-center justify-center">
           <span id="telText">+998-78-555-55-00</span>
         </a>
+
+        <button onclick="switchTab('location')" class="w-full py-3 px-4 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-sm cursor-pointer">
+          <span id="locBtnText">Manzil va Google Maps xaritasi</span>
+        </button>
+
+        <button onclick="openQrModal()" class="w-full py-3 px-4 rounded-2xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">
+          Stol QR-kodini ochish
+        </button>
 
         <button onclick="requestBill()" id="billReqBtn" class="w-full py-3 px-4 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm cursor-pointer">
           🧾 Schyot so‘rash
@@ -210,10 +208,7 @@
           <div id="boxDeliveryInfo" class="hidden space-y-2">
             <input id="inpName" type="text" placeholder="Ismingiz *" class="surface-card w-full px-3 py-2 rounded-xl border text-sm" />
             <input id="inpPhone" type="tel" placeholder="Telefon *" class="surface-card w-full px-3 py-2 rounded-xl border text-sm" />
-            <div class="flex gap-2">
-              <input id="inpAddr" type="text" placeholder="Manzil *" class="surface-card flex-1 px-3 py-2 rounded-xl border text-sm" />
-              <button type="button" onclick="openDeliveryMapModal()" class="px-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs cursor-pointer">Xarita</button>
-            </div>
+            <input id="inpAddr" type="text" placeholder="Manzil *" class="surface-card w-full px-3 py-2 rounded-xl border text-sm" />
           </div>
         </div>
 
@@ -254,48 +249,16 @@
       </section>
     </div>
 
-    <!-- ENG TAGI: FOOTER (App ichida) -->
-    <footer class="border-t border-slate-700/60 bg-slate-950/70 px-4 py-6 space-y-5 text-xs">
-      <div class="space-y-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center" id="footerLogo">NI</div>
-          <div>
-            <div class="font-extrabold text-sm" id="footerName">Natija IT</div>
-            <div class="text-[11px] opacity-60">Mobil restoran menyusi</div>
-          </div>
+    <!-- ENG TAGI: IXCHAM FOODEE FOOTER -->
+    <footer class="border-t border-slate-700/60 bg-slate-950/75 px-4 py-5 space-y-3 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="font-extrabold text-sm" id="footerName">Foodee • Natija IT</div>
+          <div id="footerCopy" class="text-[11px] opacity-60">© 2026 Barcha huquqlar himoyalangan.</div>
         </div>
-        <p id="footerAbout" class="opacity-75 leading-relaxed">Oilaviy restoran menyusi, tezkor buyurtma va schyot so‘rash.</p>
-        <div class="flex gap-2 pt-1">
-          <span class="px-2.5 py-1 rounded-lg bg-white/10 font-semibold"> App Store</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10 font-semibold">▶ Google Play</span>
-        </div>
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white font-bold cursor-pointer">↑ Tepaga</button>
       </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div class="space-y-1.5">
-          <div class="font-extrabold text-purple-300">Kompaniya haqida</div>
-          <button onclick="switchTab('home')" class="block opacity-80 hover:text-purple-300 cursor-pointer">Biz haqimizda</button>
-          <button onclick="openCategoriesScreen()" class="block opacity-80 hover:text-purple-300 cursor-pointer">Menyu</button>
-          <button onclick="openBranchPicker()" class="block opacity-80 hover:text-purple-300 cursor-pointer">Filiallar</button>
-          <button onclick="switchTab('location')" class="block opacity-80 hover:text-purple-300 cursor-pointer">Aloqa</button>
-        </div>
-        <div class="space-y-1.5">
-          <div class="font-extrabold text-purple-300">Ma’lumotlar</div>
-          <button onclick="openDeliveryMapModal()" class="block opacity-80 hover:text-purple-300 cursor-pointer">Yetkazib berish</button>
-          <button onclick="switchTab('cart')" class="block opacity-80 hover:text-purple-300 cursor-pointer">To‘lov</button>
-          <button onclick="requestBill()" class="block opacity-80 hover:text-rose-300 cursor-pointer">Schyot so‘rash</button>
-        </div>
-      </div>
-
-      <div class="border-t border-slate-800 pt-3 space-y-1.5">
-        <div class="font-bold opacity-75">Kategoriyalar</div>
-        <div id="footerCats" class="flex flex-wrap gap-x-3 gap-y-1 opacity-65"></div>
-      </div>
-
-      <div class="border-t border-slate-800 pt-3 flex items-center justify-between opacity-65">
-        <span id="footerCopy">© 2026 Natija IT</span>
-        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-bold cursor-pointer">↑ Tepaga</button>
-      </div>
+      <div id="footerCats" class="flex flex-wrap gap-x-3 gap-y-1 opacity-70"></div>
     </footer>
 
     <!-- PASTKI 5 TA PANEL -->
@@ -306,33 +269,6 @@
       <button onclick="switchTab('location')" id="navBtn-location" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-gray-400 cursor-pointer">📍<span>Manzil</span></button>
       <button onclick="switchTab('profile')" id="navBtn-profile" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-gray-400 cursor-pointer">👤<span>Profil</span></button>
     </nav>
-  </div>
-
-  <!-- FILIALLAR / XARITA MODALI -->
-  <div id="branchModal" class="hidden fixed inset-0 z-50 bg-black/80 p-3 flex items-center justify-center">
-    <div class="surface-card border w-full max-w-md rounded-3xl p-4 space-y-3 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-sm">Filialni tanlang</h3>
-        <button onclick="document.getElementById('branchModal').classList.add('hidden')" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 cursor-pointer">Yopish</button>
-      </div>
-      <div id="branchListBox" class="space-y-2"></div>
-      <iframe id="branchMapFrame" src="https://maps.google.com/maps?q=Toshkent&t=&z=12&ie=UTF8&iwloc=&output=embed" class="w-full h-52 rounded-2xl border-0" loading="lazy"></iframe>
-    </div>
-  </div>
-
-  <!-- YETKAZIB BERISH XARITA MODALI -->
-  <div id="deliveryMapModal" class="hidden fixed inset-0 z-50 bg-black/80 p-3 flex items-center justify-center">
-    <div class="surface-card border w-full max-w-md rounded-3xl p-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-sm">Yetkazib berish manzili</h3>
-        <button onclick="document.getElementById('deliveryMapModal').classList.add('hidden')" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 cursor-pointer">Yopish</button>
-      </div>
-      <div class="flex gap-2">
-        <input id="deliveryAddrInput" type="text" oninput="updateDeliveryMap()" placeholder="Manzilni kiriting..." class="surface-card flex-1 px-3 py-2 rounded-xl border text-xs" />
-        <button onclick="confirmDeliveryAddress()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs cursor-pointer">Tasdiqlash</button>
-      </div>
-      <iframe id="deliveryMapFrame" src="https://maps.google.com/maps?q=Toshkent&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-60 rounded-2xl border-0" loading="lazy"></iframe>
-    </div>
   </div>
 
   <!-- QR MODALI -->
@@ -427,8 +363,7 @@
     function applyShop(shop) {
       if (!shop) return;
       document.getElementById("restName").textContent = shop.name;
-      document.getElementById("brandCircle").textContent = (shop.name || "MENU").slice(0, 6).toUpperCase();
-      document.getElementById("footerLogo").textContent = (shop.name || "NI").slice(0, 2).toUpperCase();
+      document.getElementById("brandCircle").textContent = (shop.name || "FOODEE").slice(0, 6).toUpperCase();
       document.getElementById("footerName").textContent = shop.name;
       document.getElementById("footerCopy").textContent = `© ${new Date().getFullYear()} ${shop.name}`;
       document.getElementById("restWifi").textContent = shop.wifi ? ("Wi-Fi: " + shop.wifi) : "";
@@ -436,10 +371,7 @@
 
       let meta = {};
       try { meta = JSON.parse(shop.custom_code || "{}"); } catch {}
-      if (meta.description) {
-        document.getElementById("restTagline").textContent = meta.description;
-        document.getElementById("footerAbout").textContent = meta.description;
-      }
+      if (meta.description) document.getElementById("restTagline").textContent = meta.description;
       if (meta.hours) {
         document.getElementById("restHours").textContent = meta.hours;
         document.getElementById("infoHours").textContent = meta.hours;
@@ -449,6 +381,7 @@
         document.getElementById("telAction").href = "tel:" + meta.phone.replace(/[^+\d]/g, "");
       }
       const addr = meta.address || "Toshkent";
+      document.getElementById("locBtnText").textContent = meta.address ? ("Manzil: " + meta.address) : "Manzil va Google Maps xaritasi";
       document.getElementById("infoAddr").textContent = "Manzil: " + addr;
       document.getElementById("gmapQueryLabel").textContent = "Xarita: " + addr;
       document.getElementById("gmapIframe").src = `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
@@ -457,47 +390,6 @@
       if (meta.telegram) document.getElementById("socTg").href = meta.telegram;
       if (meta.facebook) document.getElementById("socFb").href = meta.facebook;
       if (meta.youtube) document.getElementById("socYt").href = meta.youtube;
-    }
-
-    function openBranchPicker() {
-      document.getElementById("branchModal").classList.remove("hidden");
-      document.getElementById("branchListBox").innerHTML = shops.map((s) => {
-        let m = {};
-        try { m = JSON.parse(s.custom_code || "{}"); } catch {}
-        const addr = m.address || "Toshkent";
-        return `<div onclick="selectBranch('${esc(s.slug)}','${esc(addr)}')" class="surface-card border rounded-2xl p-3 cursor-pointer hover:border-purple-400">
-          <div class="font-bold text-sm">${esc(s.name)}</div>
-          <div class="text-xs opacity-70">📍 ${esc(addr)}</div>
-        </div>`;
-      }).join("");
-    }
-
-    async function selectBranch(slug, addr) {
-      shopSlug = slug;
-      document.getElementById("restSelect").value = slug;
-      document.getElementById("branchMapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-      await handleShopChange();
-      document.getElementById("branchModal").classList.add("hidden");
-    }
-
-    function openDeliveryMapModal() {
-      document.getElementById("deliveryMapModal").classList.remove("hidden");
-      updateDeliveryMap();
-    }
-
-    function updateDeliveryMap() {
-      const q = (document.getElementById("deliveryAddrInput").value || "Toshkent").trim();
-      document.getElementById("deliveryMapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-    }
-
-    function confirmDeliveryAddress() {
-      const q = (document.getElementById("deliveryAddrInput").value || "").trim();
-      if (!q) return;
-      chooseOrderType("delivery");
-      document.getElementById("inpAddr").value = q;
-      document.getElementById("uAddr").value = q;
-      document.getElementById("deliveryMapModal").classList.add("hidden");
-      switchTab("cart");
     }
 
     function chooseOrderType(kind) {
