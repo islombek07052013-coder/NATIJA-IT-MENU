@@ -65,14 +65,14 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen dark-mode">
 
   <div class="app-shell max-w-md mx-auto min-h-screen shadow-2xl border-x flex flex-col justify-between relative">
     <div>
-      <!-- HEADER + TIL ALMASHTIRISH -->
+      <!-- HEADER -->
       <header class="hero-banner text-white px-4 pt-4 pb-5 rounded-b-[28px] shadow-lg">
         <div class="flex items-center justify-between gap-2 mb-4">
-          <button onclick="switchTab('home')" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer" title="Asosiy">
+          <button type="button" onclick="switchTab('home')" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer" title="Asosiy">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -85,12 +85,12 @@
 
           <div class="flex items-center gap-1">
             <div class="flex items-center bg-white/15 rounded-xl p-0.5 text-[10px] font-extrabold">
-              <button onclick="setLang('uz')" id="lang-uz" class="px-2 py-1 rounded-lg bg-white text-purple-950 cursor-pointer">UZ</button>
-              <button onclick="setLang('ru')" id="lang-ru" class="px-2 py-1 rounded-lg cursor-pointer">RU</button>
-              <button onclick="setLang('en')" id="lang-en" class="px-2 py-1 rounded-lg cursor-pointer">EN</button>
+              <button type="button" onclick="setLang('uz')" id="lang-uz" class="px-2 py-1 rounded-lg bg-white text-purple-950 cursor-pointer">UZ</button>
+              <button type="button" onclick="setLang('ru')" id="lang-ru" class="px-2 py-1 rounded-lg cursor-pointer">RU</button>
+              <button type="button" onclick="setLang('en')" id="lang-en" class="px-2 py-1 rounded-lg cursor-pointer">EN</button>
             </div>
-            <button onclick="toggleTheme()" id="themeBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs font-extrabold cursor-pointer" title="Rejim">🌙</button>
-            <button onclick="copyLink()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer" title="Ulashish">
+            <button type="button" onclick="toggleTheme()" id="themeBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs font-extrabold cursor-pointer" title="Rejim">☀️</button>
+            <button type="button" onclick="copyLink()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer" title="Ulashish">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/>
               </svg>
@@ -110,15 +110,9 @@
         </div>
       </header>
 
-      <!-- QR / UZOQDAN KIRISH OGOHLANTIRISH -->
-      <div id="qrModeBanner" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-800 dark:text-amber-200 text-xs font-semibold flex items-center justify-between gap-2">
-        <span id="qrModeText">QR-kod uzoqdan ochildi. Yetkazib berish uchun manzil va telefon tasdiqlanadi.</span>
-        <button onclick="switchTab('location')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer">Xarita</button>
-      </div>
-
       <!-- 1. ASOSIY -->
       <section id="sec-home" class="px-4 py-4 space-y-2.5">
-        <button onclick="openCategoriesScreen()" data-i18n="menuOrder" class="w-full py-3.5 px-4 rounded-2xl cta-pink text-white font-bold text-sm shadow-sm cursor-pointer">
+        <button type="button" onclick="openCategoriesScreen()" data-i18n="menuOrder" class="w-full py-3.5 px-4 rounded-2xl cta-pink text-white font-bold text-sm shadow-sm cursor-pointer">
           Menyu | Buyurtma
         </button>
 
@@ -126,21 +120,18 @@
           <span id="telText">+998-78-555-55-00</span>
         </a>
 
-        <button onclick="switchTab('location')" data-i18n="mapBtn" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm shadow-sm cursor-pointer">
+        <button type="button" onclick="switchTab('location')" data-i18n="mapBtn" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm shadow-sm cursor-pointer">
           Manzil va Google Maps xaritasi
         </button>
 
-        <button onclick="openQrModal()" data-i18n="qrBtn" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm shadow-sm cursor-pointer">
+        <button type="button" onclick="openQrModal()" data-i18n="qrBtn" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm shadow-sm cursor-pointer">
           Stol QR-kodini ochish
         </button>
 
-        <button onclick="requestBill()" id="billReqBtn" class="w-full py-3.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3.5-2z"/>
-          </svg>
+        <button type="button" onclick="requestBill()" id="billReqBtn" class="w-full py-3.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer">
           <span data-i18n="billBtn">Schyot so‘rash</span>
         </button>
-        <p id="billFeedback" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 text-center min-h-[16px]"></p>
+        <p id="billFeedback" class="text-xs font-bold text-emerald-400 text-center min-h-[16px]"></p>
 
         <div class="pt-2 space-y-2">
           <h2 data-i18n="socials" class="text-center text-xs font-extrabold opacity-70">Bizning ijtimoiy tarmoqlar</h2>
@@ -159,19 +150,19 @@
         <div id="categoriesOnlyView" class="space-y-3">
           <div class="flex items-center justify-between">
             <h2 data-i18n="categories" class="text-lg font-extrabold">Kategoriyalar</h2>
-            <button onclick="openCategoryDishes('Barchasi')" data-i18n="allDishes" class="px-3.5 py-1.5 rounded-xl border border-purple-600 text-purple-700 dark:text-purple-300 text-xs font-bold cursor-pointer">
+            <button type="button" onclick="openCategoryDishes('Barchasi')" data-i18n="allDishes" class="px-3.5 py-1.5 rounded-xl border border-purple-600 text-purple-300 text-xs font-bold cursor-pointer">
               Barcha taomlar
             </button>
           </div>
-          <div id="catRows" class="surface-card divide-y divide-purple-100/70 dark:divide-slate-700/60 border rounded-2xl overflow-hidden"></div>
+          <div id="catRows" class="surface-card divide-y divide-slate-700/60 border rounded-2xl overflow-hidden"></div>
         </div>
 
         <div id="dishesOnlyView" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <button onclick="backToCategories()" class="px-3 py-1.5 rounded-xl soft-box border text-purple-700 dark:text-purple-300 text-xs font-bold cursor-pointer">
+            <button type="button" onclick="backToCategories()" class="px-3 py-1.5 rounded-xl soft-box border text-purple-300 text-xs font-bold cursor-pointer">
               ‹ <span data-i18n="categories">Kategoriyalar</span>
             </button>
-            <span id="dishTotalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300">0 ta</span>
+            <span id="dishTotalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-600/15 text-purple-300">0 ta</span>
           </div>
           <div id="catPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
           <h3 id="activeCatTitle" class="text-base font-extrabold">Taomlar</h3>
@@ -179,29 +170,28 @@
         </div>
       </section>
 
-      <!-- 3. SAVAT (3-4-rasmlar uslubida) -->
+      <!-- 3. SAVAT -->
       <section id="sec-cart" class="hidden px-4 py-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 data-i18n="cartTitle" class="text-lg font-extrabold">Savat</h2>
-          <button onclick="openCategoriesScreen()" class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-bold cursor-pointer">+ <span data-i18n="addDish">Taom qo‘shish</span></button>
+          <button type="button" onclick="openCategoriesScreen()" class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-300 text-xs font-bold cursor-pointer">+ <span data-i18n="addDish">Taom qo‘shish</span></button>
         </div>
 
         <div id="sheetItems" class="space-y-2.5"></div>
 
         <div class="soft-box border rounded-2xl p-3.5 flex items-center justify-between">
-          <span data-i18n="totalSum" class="text-xs font-bold text-purple-700 dark:text-purple-300">Jami summa:</span>
-          <span id="sheetTotal" class="text-base font-extrabold text-purple-700 dark:text-purple-300">0 so‘m</span>
+          <span data-i18n="totalSum" class="text-xs font-bold text-purple-300">Jami summa:</span>
+          <span id="sheetTotal" class="text-base font-extrabold text-purple-300">0 so‘m</span>
         </div>
 
-        <!-- Kontakt ma'lumotlari (bir marta saqlangan profil bilan) -->
         <div class="surface-card border rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <div data-i18n="contactData" class="text-xs font-extrabold">Kontakt ma’lumotlari</div>
-            <button type="button" onclick="switchTab('profile')" class="text-[11px] font-bold text-purple-700 dark:text-purple-300 underline cursor-pointer" data-i18n="edit">O‘zgartirish</button>
+            <button type="button" onclick="switchTab('profile')" class="text-[11px] font-bold text-purple-300 underline cursor-pointer" data-i18n="edit">O‘zgartirish</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="tabOrderTable" onclick="chooseOrderType('table')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" data-i18n="orderTable">Stolga buyurtma</button>
-            <button type="button" id="tabOrderDelivery" onclick="chooseOrderType('delivery')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 dark:bg-slate-700 dark:text-slate-200 cursor-pointer" data-i18n="orderDelivery">Yetkazib berish</button>
+            <button type="button" id="tabOrderDelivery" onclick="chooseOrderType('delivery')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 cursor-pointer" data-i18n="orderDelivery">Yetkazib berish</button>
           </div>
 
           <div id="boxTableNum">
@@ -213,50 +203,49 @@
             <input id="inpPhone" type="tel" placeholder="Telefon *" class="surface-card w-full px-3 py-2 rounded-xl border text-sm" />
             <div class="flex gap-2">
               <input id="inpAddr" type="text" placeholder="Xaritadan belgilangan manzil *" class="surface-card flex-1 px-3 py-2 rounded-xl border text-sm" />
-              <button type="button" onclick="switchTab('location')" class="px-3 rounded-xl bg-amber-500 text-white font-bold text-xs cursor-pointer">Map</button>
+              <button type="button" onclick="switchTab('location')" class="px-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs cursor-pointer">Map</button>
             </div>
           </div>
         </div>
 
-        <!-- To'lov usuli -->
         <div class="surface-card border rounded-2xl p-3.5 space-y-2">
           <div data-i18n="payMethod" class="text-xs font-extrabold">To‘lov usuli</div>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" id="pay-Naqd" onclick="pickPay('Naqd')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer">Naqd</button>
-            <button type="button" id="pay-Payme" onclick="pickPay('Payme')" class="py-2.5 px-2 rounded-xl text-xs font-bold border border-purple-300 text-purple-700 dark:text-purple-300 cursor-pointer">Payme</button>
-            <button type="button" id="pay-Click" onclick="pickPay('Click')" class="py-2.5 px-2 rounded-xl text-xs font-bold border border-purple-300 text-purple-700 dark:text-purple-300 cursor-pointer">Click</button>
+            <button type="button" id="pay-Payme" onclick="pickPay('Payme')" class="py-2.5 px-2 rounded-xl text-xs font-bold border border-purple-400/50 text-purple-300 cursor-pointer">Payme</button>
+            <button type="button" id="pay-Click" onclick="pickPay('Click')" class="py-2.5 px-2 rounded-xl text-xs font-bold border border-purple-400/50 text-purple-300 cursor-pointer">Click</button>
           </div>
         </div>
 
-        <button onclick="placeOrder()" id="placeOrderBtn" data-i18n="sendOrder" class="w-full py-3.5 rounded-2xl bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-sm cursor-pointer">
+        <button type="button" onclick="placeOrder()" id="placeOrderBtn" data-i18n="sendOrder" class="w-full py-3.5 rounded-2xl bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-sm cursor-pointer">
           Buyurtmani yuborish
         </button>
-        <p id="orderFeedback" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 text-center min-h-[18px]"></p>
+        <p id="orderFeedback" class="text-xs font-bold text-emerald-400 text-center min-h-[18px]"></p>
       </section>
 
-      <!-- 4. MANZIL (GOOGLE MAPS + BELGILASH) -->
+      <!-- 4. MANZIL (HAQIQIY GOOGLE MAPS) -->
       <section id="sec-location" class="hidden px-4 py-4 space-y-3">
         <div class="soft-box border rounded-2xl p-4 space-y-2">
-          <h2 data-i18n="mapBtn" class="text-sm font-extrabold text-purple-700 dark:text-purple-300">Manzil va Google Maps xaritasi</h2>
+          <h2 data-i18n="mapBtn" class="text-sm font-extrabold text-purple-300">Manzil va Google Maps xaritasi</h2>
           <p id="infoAddr" class="text-xs font-semibold">Toshkent shahri</p>
           <div class="flex gap-2 pt-1">
-            <input id="pinAddrInput" type="text" placeholder="Manzilni belgilang (masalan: Chilonzor 5)" class="surface-card flex-1 px-3 py-2 rounded-xl border text-xs" />
-            <button onclick="applyPinnedMap()" class="px-3 py-2 rounded-xl bg-purple-700 text-white font-bold text-xs cursor-pointer">Ko‘rsat</button>
+            <input id="pinAddrInput" type="text" placeholder="Manzilni kiriting (masalan: Chilonzor 5)" class="surface-card flex-1 px-3 py-2 rounded-xl border text-xs" />
+            <button type="button" onclick="applyPinnedMap()" class="px-3 py-2 rounded-xl bg-purple-700 text-white font-bold text-xs cursor-pointer">Ko‘rsat</button>
           </div>
         </div>
 
         <div class="surface-card border rounded-2xl overflow-hidden shadow-xs">
-          <iframe id="gmapIframe" src="https://maps.google.com/maps?q=Toshkent&t=&z=15&ie=UTF8&iwloc=&output=embed" class="w-full h-64 border-0" loading="lazy"></iframe>
+          <div id="realGoogleMap" class="w-full h-64"></div>
           <div class="p-3 flex items-center justify-between gap-2">
-            <button onclick="useMyLocation()" class="text-xs px-3 py-1.5 rounded-xl bg-amber-500 text-white font-bold cursor-pointer">📍 Joylashuvim</button>
-            <button onclick="savePinnedAddress()" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">✓ Manzilni saqlash</button>
+            <button type="button" onclick="useMyLocation()" class="text-xs px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold cursor-pointer">📍 Joylashuvim</button>
+            <button type="button" onclick="savePinnedAddress()" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">✓ Manzilni saqlash</button>
             <a id="gmapExternalLink" href="https://maps.google.com/?q=Toshkent" target="_blank" rel="noopener" class="text-xs px-3 py-1.5 rounded-xl bg-purple-700 text-white font-bold shrink-0">↗</a>
           </div>
         </div>
-        <p id="mapSavedMsg" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 text-center min-h-[16px]"></p>
+        <p id="mapSavedMsg" class="text-xs font-bold text-emerald-400 text-center min-h-[16px]"></p>
       </section>
 
-      <!-- 5. PROFIL (GOOGLE EMAIL + BIR MARTA SAQLASH + O'ZGARTIRISH) -->
+      <!-- 5. PROFIL -->
       <section id="sec-profile" class="hidden px-4 py-4 space-y-3.5">
         <div class="soft-box border rounded-2xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
@@ -265,7 +254,7 @@
           </div>
 
           <div id="profileSavedCard" class="hidden surface-card border rounded-2xl p-3 space-y-1 text-xs">
-            <div class="font-extrabold text-purple-700 dark:text-purple-300" id="pViewGoogle">—</div>
+            <div class="font-extrabold text-purple-300" id="pViewGoogle">—</div>
             <div id="pViewName">—</div>
             <div id="pViewPhone">—</div>
             <div id="pViewAddr" class="opacity-75">—</div>
@@ -278,15 +267,15 @@
             <input id="uAddr" type="text" placeholder="Yetkazish manzili" class="surface-card w-full px-3 py-2.5 rounded-xl border text-xs" />
             <button type="button" onclick="saveUserProfile()" class="w-full py-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold cursor-pointer" data-i18n="save">Saqlash</button>
           </div>
-          <p id="uSavedMsg" class="text-xs text-emerald-600 dark:text-emerald-400 font-bold min-h-[16px]"></p>
+          <p id="uSavedMsg" class="text-xs text-emerald-400 font-bold min-h-[16px]"></p>
         </div>
 
         <div id="userOrdersBox" class="space-y-2"></div>
       </section>
     </div>
 
-    <!-- IXCHAM FOOTER (tepaga tugmasisiz) -->
-    <footer class="border-t border-purple-100 dark:border-slate-800 px-4 py-4 space-y-2 text-xs">
+    <!-- IXCHAM FOOTER -->
+    <footer class="border-t border-slate-800 px-4 py-4 space-y-2 text-xs">
       <div class="flex items-center justify-between gap-2">
         <div>
           <div class="font-extrabold text-sm" id="footerName">Foodee • Natija IT</div>
@@ -296,25 +285,25 @@
       <div id="footerCats" class="flex flex-wrap gap-x-3 gap-y-1 opacity-70"></div>
     </footer>
 
-    <!-- UZILMAYDIGAN PASTKI 5 TA PANEL -->
+    <!-- PASTKI 5 TA PANEL -->
     <nav class="app-shell sticky bottom-0 w-full border-t px-1 py-2 grid grid-cols-5 items-center z-30 shadow-lg">
-      <button onclick="switchTab('home')" id="navBtn-home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-purple-700 dark:text-purple-400 whitespace-nowrap cursor-pointer">
+      <button type="button" onclick="switchTab('home')" id="navBtn-home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-purple-400 whitespace-nowrap cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
         <span data-i18n="navHome">Asosiy</span>
       </button>
-      <button onclick="openCategoriesScreen()" id="navBtn-menu" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
+      <button type="button" onclick="openCategoriesScreen()" id="navBtn-menu" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a2 2 0 004 0V3M6 10v11M18 3v18M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
         <span data-i18n="navMenu">Menyu</span>
       </button>
-      <button onclick="switchTab('cart')" id="navBtn-cart" class="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
+      <button type="button" onclick="switchTab('cart')" id="navBtn-cart" class="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9"/></svg>
         <span><span data-i18n="navCart">Savat</span> (<span id="bottomCartQty">0</span>)</span>
       </button>
-      <button onclick="switchTab('location')" id="navBtn-location" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
+      <button type="button" onclick="switchTab('location')" id="navBtn-location" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
         <span data-i18n="navMap">Manzil</span>
       </button>
-      <button onclick="switchTab('profile')" id="navBtn-profile" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
+      <button type="button" onclick="switchTab('profile')" id="navBtn-profile" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400 whitespace-nowrap cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
         <span data-i18n="navProfile">Profil</span>
       </button>
@@ -326,61 +315,36 @@
     <div class="surface-card border w-full max-w-xs rounded-3xl p-5 text-center space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-extrabold">QR-kod</h3>
-        <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="text-xs px-2.5 py-1 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-300 font-bold cursor-pointer">Yopish</button>
+        <button type="button" onclick="document.getElementById('qrModal').classList.add('hidden')" class="text-xs px-2.5 py-1 rounded-lg bg-purple-600/15 text-purple-300 font-bold cursor-pointer">Yopish</button>
       </div>
       <div id="qrCanvasBox" class="p-3 bg-white rounded-2xl flex items-center justify-center min-h-[196px]"></div>
-      <button onclick="copyLink()" class="w-full py-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold cursor-pointer">Havolani nusxalash</button>
+      <button type="button" onclick="copyLink()" class="w-full py-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold cursor-pointer">Havolani nusxalash</button>
     </div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://rygwirvborhxuradleis.supabase.co";
     const SUPABASE_KEY = "sb_publishable_VFIT3lpcW1bE67wpz-Ok4g_xknPxxB7";
+    const GOOGLE_MAPS_API_KEY = ""; // Agar Google Maps JS API kalitingiz bo'lsa shu yerga qo'ying
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const I18N = {
-      uz: {
-        menuOrder: "Menyu | Buyurtma", mapBtn: "Manzil va Google Maps xaritasi", qrBtn: "Stol QR-kodini ochish",
-        billBtn: "Schyot so‘rash", socials: "Bizning ijtimoiy tarmoqlar", categories: "Kategoriyalar",
-        allDishes: "Barcha taomlar", cartTitle: "Savat", addDish: "Taom qo‘shish", totalSum: "Jami summa:",
-        contactData: "Kontakt ma’lumotlari", edit: "O‘zgartirish", orderTable: "Stolga buyurtma",
-        orderDelivery: "Yetkazib berish", payMethod: "To‘lov usuli", sendOrder: "Buyurtmani yuborish",
-        profileTitle: "Mijoz profili", save: "Saqlash", navHome: "Asosiy", navMenu: "Menyu",
-        navCart: "Savat", navMap: "Manzil", navProfile: "Profil",
-        qrRemote: "QR-kod uzoqdan ochildi. Yetkazib berish uchun manzil va telefon tasdiqlanadi."
-      },
-      ru: {
-        menuOrder: "Меню | Заказ", mapBtn: "Адрес и карта Google Maps", qrBtn: "Открыть QR-код стола",
-        billBtn: "Позвать официанта / Счёт", socials: "Наши соцсети", categories: "Категории",
-        allDishes: "Все блюда", cartTitle: "Корзина", addDish: "Добавить", totalSum: "Итого:",
-        contactData: "Контактные данные", edit: "Изменить", orderTable: "Заказ к столу",
-        orderDelivery: "Доставка", payMethod: "Способ оплаты", sendOrder: "Отправить заказ",
-        profileTitle: "Профиль клиента", save: "Сохранить", navHome: "Главная", navMenu: "Меню",
-        navCart: "Корзина", navMap: "Адрес", navProfile: "Профиль",
-        qrRemote: "QR открыт удалённо. Для доставки подтвердите адрес и телефон."
-      },
-      en: {
-        menuOrder: "Menu | Order", mapBtn: "Address & Google Maps", qrBtn: "Open Table QR Code",
-        billBtn: "Request Bill", socials: "Social Media", categories: "Categories",
-        allDishes: "All dishes", cartTitle: "Cart", addDish: "Add dish", totalSum: "Total:",
-        contactData: "Contact details", edit: "Edit", orderTable: "Dine-in",
-        orderDelivery: "Delivery", payMethod: "Payment method", sendOrder: "Place order",
-        profileTitle: "Client profile", save: "Save", navHome: "Home", navMenu: "Menu",
-        navCart: "Cart", navMap: "Map", navProfile: "Profile",
-        qrRemote: "QR opened remotely. Confirm address and phone for delivery."
-      }
+      uz: { menuOrder: "Menyu | Buyurtma", mapBtn: "Manzil va Google Maps xaritasi", qrBtn: "Stol QR-kodini ochish", billBtn: "Schyot so‘rash", socials: "Bizning ijtimoiy tarmoqlar", categories: "Kategoriyalar", allDishes: "Barcha taomlar", cartTitle: "Savat", addDish: "Taom qo‘shish", totalSum: "Jami summa:", contactData: "Kontakt ma’lumotlari", edit: "O‘zgartirish", orderTable: "Stolga buyurtma", orderDelivery: "Yetkazib berish", payMethod: "To‘lov usuli", sendOrder: "Buyurtmani yuborish", profileTitle: "Mijoz profili", save: "Saqlash", navHome: "Asosiy", navMenu: "Menyu", navCart: "Savat", navMap: "Manzil", navProfile: "Profil" },
+      ru: { menuOrder: "Меню | Заказ", mapBtn: "Адрес и карта Google Maps", qrBtn: "Открыть QR-код стола", billBtn: "Позвать официанта", socials: "Наши соцсети", categories: "Категории", allDishes: "Все блюда", cartTitle: "Корзина", addDish: "Добавить", totalSum: "Итого:", contactData: "Контактные данные", edit: "Изменить", orderTable: "Заказ к столу", orderDelivery: "Доставка", payMethod: "Способ оплаты", sendOrder: "Отправить заказ", profileTitle: "Профиль клиента", save: "Сохранить", navHome: "Главная", navMenu: "Меню", navCart: "Корзина", navMap: "Адрес", navProfile: "Профиль" },
+      en: { menuOrder: "Menu | Order", mapBtn: "Address & Google Maps", qrBtn: "Open Table QR Code", billBtn: "Request Bill", socials: "Social Media", categories: "Categories", allDishes: "All dishes", cartTitle: "Cart", addDish: "Add dish", totalSum: "Total:", contactData: "Contact details", edit: "Edit", orderTable: "Dine-in", orderDelivery: "Delivery", payMethod: "Payment method", sendOrder: "Place order", profileTitle: "Client profile", save: "Save", navHome: "Home", navMenu: "Menu", navCart: "Cart", navMap: "Map", navProfile: "Profile" }
     };
 
     const qs = new URLSearchParams(window.location.search);
     let shopSlug = qs.get("shop") || "";
     let tableNum = qs.get("table") || "";
-    const fromQrScan = qs.get("qr") === "1" || Boolean(tableNum);
     let currentLang = localStorage.getItem("natija_lang") || "uz";
     let selectedCat = "Barchasi";
     let menuDishes = [];
     let basket = [];
     let orderKind = "table";
     let payMethod = "Naqd";
+    let gmapObj = null;
+    let gmapMarker = null;
 
     const plateSvg = `<svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a2 2 0 004 0V3M6 10v11M18 3v18M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>`;
     const esc = (v) => String(v || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -397,7 +361,6 @@
         const key = el.getAttribute("data-i18n");
         if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
       });
-      document.getElementById("qrModeText").textContent = I18N[currentLang].qrRemote;
     }
 
     function toggleTheme() {
@@ -409,14 +372,85 @@
       ["home", "menu", "cart", "location", "profile"].forEach((t) => {
         document.getElementById("sec-" + t).classList.toggle("hidden", t !== name);
         const btn = document.getElementById("navBtn-" + t);
-        if (btn) btn.className = "flex flex-col items-center justify-center gap-0.5 text-[10px] whitespace-nowrap cursor-pointer " + (t === name ? "font-bold text-purple-700 dark:text-purple-400" : "font-semibold text-slate-400");
+        if (btn) btn.className = "flex flex-col items-center justify-center gap-0.5 text-[10px] whitespace-nowrap cursor-pointer " + (t === name ? "font-bold text-purple-400" : "font-semibold text-slate-400");
       });
       if (name === "cart") {
         if (tableNum) document.getElementById("inpTableNum").value = tableNum;
         renderBasketSheet();
       }
+      if (name === "location") initGoogleMap();
       if (name === "profile") drawUserOrders();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initGoogleMap(lat = 41.311081, lng = 69.240562, queryText = "") {
+      const box = document.getElementById("realGoogleMap");
+      const q = queryText || document.getElementById("infoAddr").textContent.replace(/^Manzil:\s*/, "") || "Toshkent";
+      document.getElementById("gmapExternalLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+      if (GOOGLE_MAPS_API_KEY) {
+        if (!window.google || !window.google.maps) {
+          const s = document.createElement("script");
+          s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&callback=mountGoogleMapObj`;
+          s.async = true;
+          document.head.appendChild(s);
+          window.mountGoogleMapObj = () => mountGoogleMapObj(lat, lng);
+          return;
+        }
+        mountGoogleMapObj(lat, lng);
+      } else {
+        box.innerHTML = `<iframe src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=15&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>`;
+      }
+    }
+
+    function mountGoogleMapObj(lat = 41.311081, lng = 69.240562) {
+      const box = document.getElementById("realGoogleMap");
+      const pos = { lat, lng };
+      if (!gmapObj) {
+        gmapObj = new google.maps.Map(box, { center: pos, zoom: 15 });
+        gmapMarker = new google.maps.Marker({ position: pos, map: gmapObj, draggable: true });
+        gmapObj.addListener("click", (e) => {
+          gmapMarker.setPosition(e.latLng);
+          const coords = `${e.latLng.lat().toFixed(6)},${e.latLng.lng().toFixed(6)}`;
+          document.getElementById("pinAddrInput").value = coords;
+          document.getElementById("infoAddr").textContent = "Manzil: " + coords;
+        });
+      } else {
+        gmapObj.setCenter(pos);
+        gmapMarker.setPosition(pos);
+      }
+    }
+
+    function applyPinnedMap() {
+      const addr = (document.getElementById("pinAddrInput").value || "").trim();
+      if (!addr) return;
+      document.getElementById("infoAddr").textContent = "Manzil: " + addr;
+      initGoogleMap(41.311081, 69.240562, addr);
+    }
+
+    function useMyLocation() {
+      const msg = document.getElementById("mapSavedMsg");
+      if (!navigator.geolocation) { msg.textContent = "Geolokatsiya qo‘llab-quvvatlanmaydi"; return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          const coords = `${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+          document.getElementById("pinAddrInput").value = coords;
+          document.getElementById("infoAddr").textContent = "Manzil: " + coords;
+          initGoogleMap(latitude, longitude, coords);
+          msg.textContent = "✓ Joylashuv aniqlandi";
+        },
+        () => { msg.textContent = "Joylashuvga ruxsat bering"; }
+      );
+    }
+
+    function savePinnedAddress() {
+      const addr = (document.getElementById("pinAddrInput").value || document.getElementById("infoAddr").textContent.replace(/^Manzil:\s*/, "")).trim();
+      if (!addr) return;
+      localStorage.setItem("natija_pinned_addr", addr);
+      document.getElementById("inpAddr").value = addr;
+      document.getElementById("uAddr").value = addr;
+      document.getElementById("mapSavedMsg").textContent = "✓ Manzil saqlandi!";
     }
 
     function openCategoriesScreen() {
@@ -440,7 +474,7 @@
     }
 
     function buildMenuUrl() {
-      return `${window.location.origin}${window.location.pathname}?shop=${encodeURIComponent(shopSlug)}${tableNum ? "&table=" + encodeURIComponent(tableNum) : ""}&qr=1`;
+      return `${window.location.origin}${window.location.pathname}?shop=${encodeURIComponent(shopSlug)}${tableNum ? "&table=" + encodeURIComponent(tableNum) : ""}`;
     }
 
     function openQrModal() {
@@ -451,40 +485,8 @@
     }
 
     function copyLink() {
-      navigator.clipboard.writeText(buildMenuUrl());
+      navigator.clipboard?.writeText(buildMenuUrl());
       alert("Havola nusxalandi!");
-    }
-
-    function updateMapIframe(addr) {
-      const q = encodeURIComponent(addr || "Toshkent");
-      document.getElementById("gmapIframe").src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      document.getElementById("gmapExternalLink").href = `https://maps.google.com/?q=${q}`;
-    }
-
-    function applyPinnedMap() {
-      const addr = (document.getElementById("pinAddrInput").value || "").trim();
-      if (!addr) return;
-      document.getElementById("infoAddr").textContent = "Manzil: " + addr;
-      updateMapIframe(addr);
-    }
-
-    function useMyLocation() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => {
-        const coords = `${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`;
-        document.getElementById("pinAddrInput").value = coords;
-        document.getElementById("infoAddr").textContent = "Manzil: " + coords;
-        updateMapIframe(coords);
-      });
-    }
-
-    function savePinnedAddress() {
-      const addr = (document.getElementById("pinAddrInput").value || document.getElementById("infoAddr").textContent.replace(/^Manzil:\s*/, "")).trim();
-      if (!addr) return;
-      localStorage.setItem("natija_pinned_addr", addr);
-      document.getElementById("inpAddr").value = addr;
-      document.getElementById("uAddr").value = addr;
-      document.getElementById("mapSavedMsg").textContent = "✓ Manzil saqlandi!";
     }
 
     function applyShop(shop) {
@@ -505,7 +507,6 @@
       const addr = savedPin || meta.address || "Toshkent";
       document.getElementById("infoAddr").textContent = "Manzil: " + addr;
       document.getElementById("pinAddrInput").value = savedPin || "";
-      updateMapIframe(addr);
       if (meta.instagram) document.getElementById("socIg").href = meta.instagram;
       if (meta.telegram) document.getElementById("socTg").href = meta.telegram;
       if (meta.facebook) document.getElementById("socFb").href = meta.facebook;
@@ -516,15 +517,15 @@
       orderKind = kind;
       document.getElementById("boxTableNum").classList.toggle("hidden", kind !== "table");
       document.getElementById("boxDeliveryInfo").classList.toggle("hidden", kind !== "delivery");
-      document.getElementById("tabOrderTable").className = kind === "table" ? "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" : "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 dark:bg-slate-700 dark:text-slate-200 cursor-pointer";
-      document.getElementById("tabOrderDelivery").className = kind === "delivery" ? "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" : "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 dark:bg-slate-700 dark:text-slate-200 cursor-pointer";
+      document.getElementById("tabOrderTable").className = kind === "table" ? "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" : "py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 cursor-pointer";
+      document.getElementById("tabOrderDelivery").className = kind === "delivery" ? "py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" : "py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 cursor-pointer";
     }
 
     function pickPay(method) {
       payMethod = method;
       ["Naqd", "Payme", "Click"].forEach((m) => {
         const b = document.getElementById("pay-" + m);
-        if (b) b.className = m === method ? "py-2.5 px-2 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" : "py-2.5 px-2 rounded-xl text-xs font-bold border border-purple-300 text-purple-700 dark:text-purple-300 cursor-pointer";
+        if (b) b.className = m === method ? "py-2.5 px-2 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer" : "py-2.5 px-2 rounded-xl text-xs font-bold border border-purple-400/50 text-purple-300 cursor-pointer";
       });
     }
 
@@ -539,7 +540,6 @@
         document.getElementById("inpName").value = p.name || "";
         document.getElementById("inpPhone").value = p.phone || "";
         document.getElementById("inpAddr").value = p.address || "";
-
         document.getElementById("pViewGoogle").textContent = p.google || "Google akkaunt ko‘rsatilmagan";
         document.getElementById("pViewName").textContent = "Ism: " + (p.name || "—");
         document.getElementById("pViewPhone").textContent = "Tel: " + (p.phone || "—");
@@ -563,13 +563,13 @@
       };
       localStorage.setItem("natija_user_prof", JSON.stringify(p));
       hydrateProfile();
-      document.getElementById("uSavedMsg").textContent = "✓ Saqlandi! Keyingi kirishda qayta so‘ralmaydi.";
+      document.getElementById("uSavedMsg").textContent = "✓ Saqlandi!";
     }
 
     function drawUserOrders() {
       const arr = JSON.parse(localStorage.getItem("natija_order_hist") || "[]");
       document.getElementById("userOrdersBox").innerHTML = arr.length
-        ? arr.map((o) => `<div class="surface-card border rounded-2xl p-3 flex justify-between text-xs"><span>${esc(o.shop_name || o.shop_slug)}</span><span class="font-bold text-emerald-600 dark:text-emerald-400">${money(o.total)}</span></div>`).join("")
+        ? arr.map((o) => `<div class="surface-card border rounded-2xl p-3 flex justify-between text-xs"><span>${esc(o.shop_name || o.shop_slug)}</span><span class="font-bold text-emerald-400">${money(o.total)}</span></div>`).join("")
         : `<div class="text-xs opacity-60 text-center py-4">Buyurtmalar yo‘q.</div>`;
     }
 
@@ -577,15 +577,18 @@
       setLang(currentLang);
       hydrateProfile();
       document.getElementById("tableBadge").textContent = tableNum ? ("Stol № " + tableNum) : "Stol: —";
-      if (fromQrScan && !tableNum) document.getElementById("qrModeBanner").classList.remove("hidden");
-
-      const { data } = await db.from("restaurants").select("*").eq("active", true).order("created_at", { ascending: false });
-      const shops = data || [];
-      if (!shops.length) return;
-      if (!shopSlug || !shops.some((r) => r.slug === shopSlug)) shopSlug = shops[0].slug;
-      applyShop(shops.find((r) => r.slug === shopSlug));
-      await loadDishes();
-      if (qs.get("shop") || tableNum) openCategoriesScreen();
+      try {
+        const { data } = await db.from("restaurants").select("*").eq("active", true).order("created_at", { ascending: false });
+        const shops = data || [];
+        if (shops.length) {
+          if (!shopSlug || !shops.some((r) => r.slug === shopSlug)) shopSlug = shops[0].slug;
+          applyShop(shops.find((r) => r.slug === shopSlug));
+        }
+        await loadDishes();
+        if (qs.get("shop") || tableNum) openCategoriesScreen();
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     async function loadDishes() {
@@ -597,10 +600,10 @@
 
     function renderCategories() {
       const cats = [...new Set(menuDishes.map((d) => d.category || "Taomlar"))];
-      document.getElementById("footerCats").innerHTML = cats.map((c) => `<button onclick="openCategoryDishes('${esc(c)}')" class="hover:text-purple-700 cursor-pointer">${esc(c)}</button>`).join("");
-      document.getElementById("catPills").innerHTML = ["Barchasi", ...cats].map((c) => `<button onclick="openCategoryDishes('${esc(c)}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${c === selectedCat ? "bg-purple-700 text-white" : "soft-box border text-purple-700 dark:text-purple-300"}">${esc(c)}</button>`).join("");
+      document.getElementById("footerCats").innerHTML = cats.map((c) => `<button type="button" onclick="openCategoryDishes('${esc(c)}')" class="hover:text-purple-300 cursor-pointer">${esc(c)}</button>`).join("");
+      document.getElementById("catPills").innerHTML = ["Barchasi", ...cats].map((c) => `<button type="button" onclick="openCategoryDishes('${esc(c)}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${c === selectedCat ? "bg-purple-700 text-white" : "soft-box border text-purple-300"}">${esc(c)}</button>`).join("");
       document.getElementById("catRows").innerHTML = cats.length
-        ? cats.map((c) => `<button onclick="openCategoryDishes('${esc(c)}')" class="w-full px-4 py-3.5 flex items-center justify-between text-sm font-semibold hover:bg-purple-500/10 cursor-pointer"><span class="flex items-center gap-3">${plateSvg}<span>${esc(c)}</span></span><span class="opacity-45 text-lg">›</span></button>`).join("")
+        ? cats.map((c) => `<button type="button" onclick="openCategoryDishes('${esc(c)}')" class="w-full px-4 py-3.5 flex items-center justify-between text-sm font-semibold hover:bg-purple-500/10 cursor-pointer"><span class="flex items-center gap-3">${plateSvg}<span>${esc(c)}</span></span><span class="opacity-45 text-lg">›</span></button>`).join("")
         : `<div class="text-xs opacity-60 py-6 text-center">Kategoriyalar yo‘q.</div>`;
     }
 
@@ -623,14 +626,14 @@
                     <div class="font-extrabold text-sm">${esc(d.name)}</div>
                     ${d.description ? `<div class="text-xs opacity-65 mt-0.5">${esc(d.description)}</div>` : ""}
                   </div>
-                  <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300 font-bold shrink-0">${esc(d.category || "Taomlar")}</span>
+                  <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-600/15 text-purple-300 font-bold shrink-0">${esc(d.category || "Taomlar")}</span>
                 </div>
                 <div class="flex items-center justify-between pt-1">
                   <div class="font-extrabold text-sm">${money(d.price)}</div>
                   <div class="flex items-center gap-2.5">
-                    <button onclick="changeItemQty('${esc(d.id)}',-1)" class="w-8 h-8 rounded-full border border-pink-400 text-pink-500 font-bold cursor-pointer">−</button>
+                    <button type="button" onclick="changeItemQty('${esc(d.id)}',-1)" class="w-8 h-8 rounded-full border border-pink-400 text-pink-400 font-bold cursor-pointer">−</button>
                     <span class="text-xs font-extrabold w-4 text-center">${qty}</span>
-                    <button onclick="changeItemQty('${esc(d.id)}',1)" class="w-8 h-8 rounded-full border border-emerald-500 text-emerald-500 font-bold cursor-pointer">+</button>
+                    <button type="button" onclick="changeItemQty('${esc(d.id)}',1)" class="w-8 h-8 rounded-full border border-emerald-400 text-emerald-400 font-bold cursor-pointer">+</button>
                   </div>
                 </div>
               </div>
@@ -658,66 +661,88 @@
         ? basket.map((i) => `<div class="surface-card border rounded-2xl p-3 flex items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
               ${i.image ? `<img src="${esc(i.image)}" class="w-12 h-12 rounded-xl object-cover shrink-0" onerror="this.style.display='none'" />` : ""}
-              <div class="min-w-0"><div class="font-bold truncate">${esc(i.name)}</div><div class="text-purple-700 dark:text-purple-300 font-semibold">${money(i.price * i.qty)}</div></div>
+              <div class="min-w-0"><div class="font-bold truncate">${esc(i.name)}</div><div class="text-purple-300 font-semibold">${money(i.price * i.qty)}</div></div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="changeItemQty('${esc(i.id)}',-1)" class="w-7 h-7 rounded-full border border-pink-400 text-pink-500 cursor-pointer">−</button>
+              <button type="button" onclick="changeItemQty('${esc(i.id)}',-1)" class="w-7 h-7 rounded-full border border-pink-400 text-pink-400 cursor-pointer">−</button>
               <span class="font-bold w-4 text-center">${i.qty}</span>
-              <button onclick="changeItemQty('${esc(i.id)}',1)" class="w-7 h-7 rounded-full border border-emerald-500 text-emerald-500 cursor-pointer">+</button>
+              <button type="button" onclick="changeItemQty('${esc(i.id)}',1)" class="w-7 h-7 rounded-full border border-emerald-400 text-emerald-400 cursor-pointer">+</button>
             </div>
           </div>`).join("")
         : `<div class="text-xs opacity-60 py-6 text-center">Savat bo‘sh.</div>`;
     }
 
     async function requestBill() {
-      const tNum = tableNum || document.getElementById("inpTableNum").value.trim();
+      const tNum = tableNum || document.getElementById("inpTableNum").value.trim() || "1";
       const fb = document.getElementById("billFeedback");
-      if (!tNum) { fb.textContent = "Stol QR-kodidan kiring yoki stol raqamini kiriting!"; return; }
-      const { error } = await db.from("orders").insert([{
-        id: "bill_" + Date.now(), shop_slug: shopSlug, order_type: "bill", table_number: tNum,
-        customer_name: "Schyot so‘raldi", items: [], total: 0, status: "bill_requested"
-      }]);
-      fb.textContent = error ? "Xato: " + error.message : `✓ ${tNum}-stol uchun schyot so‘raldi!`;
+      try {
+        const { error } = await db.from("orders").insert([{
+          id: "bill_" + Date.now(), shop_slug: shopSlug, order_type: "table", table_number: tNum,
+          customer_name: "Schyot so‘raldi", items: [], total: 0, status: "bill_requested"
+        }]);
+        fb.textContent = error ? "Xato: " + error.message : `✓ ${tNum}-stol uchun schyot so‘raldi!`;
+      } catch (e) {
+        fb.textContent = "Xato: " + e.message;
+      }
     }
 
     async function placeOrder() {
       const fb = document.getElementById("orderFeedback");
-      if (!basket.length) { fb.textContent = "Savat bo‘sh."; return; }
-      const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
-      const tNum = document.getElementById("inpTableNum").value.trim() || tableNum;
-      const prof = JSON.parse(localStorage.getItem("natija_user_prof") || "{}");
-      const name = document.getElementById("inpName").value.trim() || prof.name || "";
-      const phone = document.getElementById("inpPhone").value.trim() || prof.phone || "";
-      const addr = document.getElementById("inpAddr").value.trim() || prof.address || "";
+      const btn = document.getElementById("placeOrderBtn");
+      if (!basket.length) { fb.textContent = "Savat bo‘sh — avval taom qo‘shing."; return; }
 
-      if (orderKind === "delivery" && (!name || !phone || !addr)) {
-        fb.textContent = "Yetkazish uchun ism, telefon va xaritadan manzilni kiriting!";
-        return;
+      btn.disabled = true;
+      btn.textContent = "Yuborilmoqda...";
+      fb.textContent = "";
+
+      try {
+        const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
+        const tNum = document.getElementById("inpTableNum").value.trim() || tableNum || "";
+        const prof = JSON.parse(localStorage.getItem("natija_user_prof") || "{}");
+        const name = document.getElementById("inpName").value.trim() || prof.name || "Mijoz";
+        const phone = document.getElementById("inpPhone").value.trim() || prof.phone || "";
+        const addr = document.getElementById("inpAddr").value.trim() || prof.address || "";
+
+        if (orderKind === "delivery" && (!phone || !addr)) {
+          fb.textContent = "Yetkazish uchun telefon va manzilni kiriting!";
+          return;
+        }
+
+        const shopName = document.getElementById("restName").textContent;
+        const payload = {
+          id: "ord_" + Date.now(),
+          shop_slug: shopSlug,
+          order_type: orderKind,
+          table_number: orderKind === "table" ? tNum : "",
+          customer_name: `${name} (${payMethod})`,
+          customer_phone: phone,
+          customer_address: addr,
+          items: basket,
+          total,
+          status: "new"
+        };
+
+        const { error } = await db.from("orders").insert([payload]);
+        if (error) {
+          fb.textContent = "Baza xatosi: " + error.message;
+          return;
+        }
+
+        const hist = JSON.parse(localStorage.getItem("natija_order_hist") || "[]");
+        hist.unshift({ ...payload, shop_name: shopName });
+        localStorage.setItem("natija_order_hist", JSON.stringify(hist.slice(0, 15)));
+
+        basket = [];
+        document.getElementById("bottomCartQty").textContent = "0";
+        renderDishes();
+        renderBasketSheet();
+        fb.textContent = "✓ Buyurtmangiz yuborildi!";
+      } catch (e) {
+        fb.textContent = "Xato: " + e.message;
+      } finally {
+        btn.disabled = false;
+        setLang(currentLang);
       }
-
-      const shopName = document.getElementById("restName").textContent;
-      const payload = {
-        id: "ord_" + Date.now(),
-        shop_slug: shopSlug,
-        order_type: orderKind === "table" && !tableNum ? "remote_qr_check" : orderKind,
-        table_number: orderKind === "table" ? tNum : "",
-        customer_name: (name || "Mijoz") + ` (${payMethod})` + (prof.google ? ` • ${prof.google}` : ""),
-        customer_phone: phone,
-        customer_address: addr,
-        items: basket,
-        total,
-        status: "new"
-      };
-      const { error } = await db.from("orders").insert([payload]);
-      if (error) { fb.textContent = "Xato: " + error.message; return; }
-      const hist = JSON.parse(localStorage.getItem("natija_order_hist") || "[]");
-      hist.unshift({ ...payload, shop_name: shopName });
-      localStorage.setItem("natija_order_hist", JSON.stringify(hist.slice(0, 15)));
-      basket = [];
-      document.getElementById("bottomCartQty").textContent = 0;
-      renderDishes();
-      renderBasketSheet();
-      fb.textContent = "✓ Buyurtmangiz yuborildi!";
     }
 
     initMenuApp();
