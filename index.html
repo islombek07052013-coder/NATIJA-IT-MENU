@@ -201,6 +201,12 @@
           <span>Stol QR-kodini ochish</span>
         </button>
 
+        <button onclick="requestBill()" id="billReqBtn"
+          class="lift-btn w-full py-3 px-4 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+          <span>🧾 Schyot so‘rash</span>
+        </button>
+        <p id="billFeedback" class="text-xs font-bold text-emerald-500 text-center min-h-[16px]"></p>
+
         <div class="pt-2">
           <h2 class="text-center text-sm font-extrabold opacity-80 mb-2.5">Bizning ijtimoiy tarmoqlar</h2>
           <div class="space-y-2">
@@ -1049,6 +1055,48 @@
         cardBtn.className = "lift-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer";
         cashBtn.className = "lift-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-purple-300 text-purple-700 dark:text-purple-300 cursor-pointer";
       }
+    }
+
+    async function requestBill() {
+      const fb = document.getElementById("billFeedback");
+      const btn = document.getElementById("billReqBtn");
+      const tNum = tableNum || document.getElementById("inpTableNum")?.value.trim() || "";
+
+      if (!tNum) {
+        fb.textContent = "Avval yuqoridan stol raqamini tanlang!";
+        fb.className = "text-xs font-bold text-rose-500 text-center min-h-[16px]";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Yuborilmoqda...";
+
+      const payload = {
+        id: "bill_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        shop_slug: shopSlug,
+        order_type: "bill",
+        table_number: tNum,
+        customer_name: "Schyot so‘raldi",
+        customer_phone: "",
+        customer_address: "",
+        items: [],
+        total: 0,
+        status: "bill_requested"
+      };
+
+      const { error } = await db.from("orders").insert([payload]);
+
+      btn.disabled = false;
+      btn.textContent = "🧾 Schyot so‘rash";
+
+      if (error) {
+        fb.textContent = "Xato: " + error.message;
+        fb.className = "text-xs font-bold text-rose-500 text-center min-h-[16px]";
+        return;
+      }
+
+      fb.textContent = `✓ ${tNum}-stol uchun schyot so‘raldi! Ofitsiant tezda keladi.`;
+      fb.className = "text-xs font-bold text-emerald-500 text-center min-h-[16px]";
     }
 
     async function placeOrder() {
